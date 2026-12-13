@@ -1,18 +1,74 @@
-Raedam  /  Media credits
+Raedam  /  A shift at Riverplace Garage
+Media credits for the two-minute film, chapter excerpts and GIF previews
 
-The car in the opening shot and beside the iPhone is a Rolls-Royce Phantom VIII photographed in Seoul by Damian B Oh. The photographs illustrate the vehicle. The photographer and manufacturer have no affiliation with this project.
+The film follows a fictional shift in Portland. The sites, people and cars
+in the stock footage illustrate the story. The parking sessions, facility
+records and sensor readings come from a demonstration.
 
-Damian B Oh, Rolls-Royce Phantom VIII Black (24)
+The screen captures show the Raedam sensor lab, enforcement console and
+operations dashboard. The iPhone recording shows the SwiftUI app running
+in iOS Simulator. Edited close-ups and pointer movements guide the viewer.
+
+Live-action footage
+-------------------
+
+Footage courtesy of Mixkit under the Mixkit Stock Video Free License.
+https://mixkit.co/license/modal/videoFree/
+https://mixkit.co/terms/
+
+Parking lot from above
+https://mixkit.co/free-stock-video/sunny-parking-lot-in-an-aerial-view-from-above-49817/
+
+Red sports car
+https://mixkit.co/free-stock-video/red-sports-car-74/
+
+Phone close-up outdoors
+https://mixkit.co/free-stock-video/a-person-texting-on-a-smartphone-1711/
+
+Convertible parking in a garage
+https://mixkit.co/free-stock-video/convertible-sports-car-parking-75/
+
+Hands using a phone in silhouette
+https://mixkit.co/free-stock-video/hands-shown-texting-on-a-smartphone-144/
+
+Woman walking across a parking lot
+https://mixkit.co/free-stock-video/woman-in-outdoor-parking-2450/
+
+Driver entering a parked vehicle
+https://mixkit.co/free-stock-video/woman-getting-into-drivers-seat-of-luxury-vehicle-73/
+
+Parking and freeway traffic
+https://mixkit.co/free-stock-video/carpark-and-freeway-traffic-2037/
+
+Vehicle photograph
+------------------
+
+Damian B Oh, Rolls-Royce Phantom VIII Black (24), via Wikimedia Commons
 https://commons.wikimedia.org/wiki/File:Rolls-Royce_Phantom_VIII_Black_(24).jpg
 
-Damian B Oh, Rolls-Royce Phantom VIII Black (20)
-https://commons.wikimedia.org/wiki/File:Rolls-Royce_Phantom_VIII_Black_(20).jpg
-
-The photographs and their adaptations are licensed under Creative Commons Attribution-ShareAlike 4.0 International.
+The sensor chapter uses a cropped and resized version of this photograph
+beside the simulated echo times. The original photograph and its adaptations
+are licensed under Creative Commons Attribution-ShareAlike 4.0 International.
 https://creativecommons.org/licenses/by-sa/4.0/
 
-The photo panels were cropped, scaled, shaded and typeset. The driver segment pairs the rear view with a recording of the iPhone simulator. The independent software, interface designs and wordmark remain separate from the photo license.
+The red convertible in the garage footage is a different vehicle. The
+photograph illustrates vehicle height. The example measurements are
+synthetic. No affiliation or endorsement is implied.
 
-The web clips record the running sensor calculator and both dashboards. The browser recorder mirrors mouse movement with a visible pointer. The iPhone clip records the running SwiftUI app. Sessions and sensor inputs are synthetic. No live garage or payment is shown.
+Narration and music
+-------------------
 
-The website's overhead parking deck is generated artwork. The Portland photograph by Matt Jones comes from the original Raedam site. Geist and Geist Mono use the SIL Open Font License.
+The film uses an original script and an original instrumental score.
+The narrator's voice was synthesized locally with Kokoro-82M. The model
+weights are available under the Apache License 2.0.
+https://huggingface.co/hexgrad/Kokoro-82M
+
+Website artwork and fonts
+-------------------------
+
+The Portland photograph by Matt Jones comes from the original Raedam site.
+The overhead parking deck on the website is generated artwork. The aerial
+footage in the film comes from Mixkit.
+
+Geist and Geist Mono are distributed under the SIL Open Font License 1.1.
+https://openfontlicense.org/open-font-license-official-text/

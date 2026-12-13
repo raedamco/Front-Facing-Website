@@ -9,7 +9,7 @@ test("tour plays, pauses on dismiss, and returns focus", async ({ page }) => {
     .poll(() => page.locator("video").evaluate((v) => v.currentTime))
     .toBeGreaterThan(0);
   expect(await page.locator("video").evaluate((v) => v.duration)).toBeCloseTo(
-    45,
+    120,
     0,
   );
   await page.keyboard.press("Escape");
@@ -57,7 +57,7 @@ test("each tab opens its own screenshot and film without external requests", asy
   }
   expect(errors).toEqual([]);
 });
-test("keyboard navigation, deep links and staff credits", async ({ page }) => {
+test("keyboard navigation and deep links", async ({ page }) => {
   await page.goto("/#driver");
   await expect(page.locator("#driver")).toHaveAttribute(
     "aria-selected",
@@ -72,8 +72,32 @@ test("keyboard navigation, deep links and staff credits", async ({ page }) => {
   await expect(page).toHaveURL(/#admin$/);
   await page.reload();
   await expect(page.locator("#admin")).toHaveAttribute("aria-selected", "true");
-  await page.locator("summary").click();
-  await expect(page.locator("dl")).toContainText("Omar Waked");
+});
+
+test("the original team is visible and credits each contributor", async ({ page }) => {
+  await page.goto("/#team");
+  const roster = page.locator("#team dl div");
+  await expect(page.locator("#team-heading")).toBeInViewport();
+  await expect(roster).toHaveCount(10);
+  const credits = new Map([
+    ["Omar Waked", "Co-founder & CEO"],
+    ["Sean Krivonogoff", "Co-founder & COO"],
+    ["Aaron Price", "Electrical Engineer"],
+    ["Anthony Bruno", "Electrical Engineer"],
+    ["Ciera Maiava", "Electrical Engineer"],
+    ["Dharshanika Selvakumar", "Electrical Engineer"],
+    ["Miles Breslin", "Hardware Engineer"],
+    ["Ryan Szto", "Mechanical Engineer"],
+    ["Austin McKee", "Software Engineer"],
+    ["Ryan Dean Kirkpatrick", "Software Engineer"],
+  ]);
+  for (const [name, role] of credits) {
+    const row = roster.filter({ has: page.getByText(name, { exact: true }) });
+    await expect(row.locator("dt")).toBeVisible();
+    await expect(row.locator("dd")).toHaveText(role);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(page.viewportSize().width);
 });
 
 test("the sensor tab opens the model and the lab links back to the film", async ({ page }) => {

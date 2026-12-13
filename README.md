@@ -7,13 +7,15 @@
 
 [![The sensor lab, a parking session and a garage review](docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
 
-**[Watch the 45-second product tour](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [MP4](public/media/raedam.mp4) · [Text walkthrough](docs/tour.md)
+**[Watch the two-minute product tour](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [MP4](public/media/raedam.mp4) · [Text walkthrough](docs/tour.md) · [Captions](https://raedam-front-facing-website.web.app/media/raedam.srt)
 
-The film pairs photographs of a Rolls-Royce Phantom VIII with screen recordings of the sensor lab, the SwiftUI app and both dashboards. The examples use fictional visits and run independently. [Photography by Damian B Oh, CC BY-SA 4.0](public/credits.txt).
+At 2:18 on Friday, four spaces need a check. B14’s paid hour ended at two. Is the car still there? Follow an attendant from the review queue to the garage floor, then see why marking the space reviewed leaves the occupancy count at 30.
+
+The film combines live-action footage, a [Phantom VIII photograph by Damian B Oh](https://raedam-front-facing-website.web.app/credits.txt) and captures of the rebuilt applications. The demos run independently with fictional parking sessions and sensor readings.
 
 | | | | |
 | :--: | :--: | :--: | :--: |
-| [![Phantom VIII by Damian B Oh](docs/sensor.webp)](public/media/sensor.mp4) | [![An arrival on iOS](docs/driver.webp)](public/media/driver.mp4) | [![An attendant reviews B14](docs/enforcement.webp)](public/media/enforcement.mp4) | [![Sensor battery details](docs/admin.webp)](public/media/admin.mp4) |
+| [![Phantom VIII by Damian B Oh](docs/sensor.webp)](public/media/sensor.mp4) | [![An arrival on iOS](docs/driver.webp)](public/media/driver.mp4) | [![An attendant reviews B14](docs/enforcement.webp)](public/media/enforcement.mp4) | [![Occupancy across three floors](docs/admin.webp)](public/media/admin.mp4) |
 | **Detect.** Compare ultrasound, light and paired readings. | **Park.** A driver checks B12 and starts the meter. | **Review.** A nearby session has expired. The car is still there. | **Maintain.** A low battery needs attention on level one. |
 
 ## How often should a parking sensor scan?
@@ -67,6 +69,23 @@ npm start
 
 Open [localhost on port 4180](http://127.0.0.1:4180). The [tests](tests/site.spec.js) check all five films, screenshot dialogs, shareable links, keyboard controls, mobile layout and focus return. [Provisioning](https://github.com/raedamco/Front-Facing-Website/wiki/Provisioning) covers the other repositories and the boundary between the public sites and local services.
 
+## The original team
+
+| Original team | Role |
+| --- | --- |
+| Omar Waked | Co-founder & CEO |
+| Sean Krivonogoff | Co-founder & COO |
+| Aaron Price | Electrical Engineer |
+| Anthony Bruno | Electrical Engineer |
+| Ciera Maiava | Electrical Engineer |
+| Dharshanika Selvakumar | Electrical Engineer |
+| Miles Breslin | Hardware Engineer |
+| Ryan Szto | Mechanical Engineer |
+| Austin McKee | Software Engineer |
+| Ryan Dean Kirkpatrick | Software Engineer |
+
+[Project history and team roles](https://github.com/raedamco/Front-Facing-Website/wiki/Origins)
+
 ## Credits
 
-The original Raedam team included Omar Waked, Sean Krivonogoff, Ryan Szto, Austin McKee and Ryan Dean Kirkpatrick. The Portland panorama is Matt Jones’s photo from the original site. The parking deck is generated artwork. The screen captures show the rebuilt applications. Geist and Geist Mono are self-hosted under their [font](public/geist-license.txt) [licenses](public/mono-license.txt).
+[Film, photography and audio credits](public/credits.txt). The Portland panorama is Matt Jones’s photo from the original site. The parking deck is generated artwork. The screen captures show the rebuilt applications. Geist and Geist Mono are self-hosted under their [font](public/geist-license.txt) [licenses](public/mono-license.txt).

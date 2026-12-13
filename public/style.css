@@ -38,11 +38,8 @@ a {
   text-decoration: none;
   color: inherit;
 }
-button,
-summary {
-  cursor: pointer;
-}
 button {
+  cursor: pointer;
   color: inherit;
   font: inherit;
   border: 0;
@@ -498,23 +495,53 @@ footer {
   border-radius: 18px;
   margin-top: 60px;
 }
-details {
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-  margin-top: 30px;
+#team {
+  margin-top: clamp(46px, 5vw, 84px);
+  scroll-margin-top: 36px;
 }
-summary {
-  font-weight: 540;
+#team h3 {
+  font-size: clamp(28px, 2.3vw, 40px);
+  font-weight: 550;
+  letter-spacing: -0.045em;
 }
-dl {
+#team dl {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  font-size: 15px;
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 7%;
+  margin: 24px 0 0;
 }
-dd {
+#team dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+#team dt {
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+#team dd {
   margin: 0;
+  font-size: 15px;
   color: var(--gray);
+  text-align: right;
+}
+@media (max-width: 960px) {
+  #team dl {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 430px) {
+  #team dl div {
+    flex-direction: column;
+    gap: 1px;
+    padding: 11px 0;
+  }
+  #team dd {
+    text-align: left;
+  }
 }
 footer .wrap {
   padding: 50px 0;

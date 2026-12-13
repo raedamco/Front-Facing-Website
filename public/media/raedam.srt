@@ -1,0 +1,139 @@
+1
+00:00:00,400 --> 00:00:03,164
+It’s 2:18 on a Friday afternoon.
+
+2
+00:00:03,274 --> 00:00:07,871
+I’m covering three floors at Riverplace Garage, here in Portland.
+
+3
+00:00:08,380 --> 00:00:12,635
+On level two, I’ve got thirty cars, and four spaces to check.
+
+4
+00:00:13,197 --> 00:00:16,051
+One of them stands out. B14.
+
+5
+00:00:16,361 --> 00:00:19,587
+The driver’s paid hour ended eighteen minutes ago.
+
+6
+00:00:19,764 --> 00:00:21,521
+Is the car still there?
+
+7
+00:00:22,563 --> 00:00:25,199
+Here’s how I’d use Raedam to find out.
+
+8
+00:00:25,908 --> 00:00:29,171
+Above each space, a sensor listens for an echo.
+
+9
+00:00:29,187 --> 00:00:32,187
+In an empty space, the sound takes twelve milliseconds
+
+10
+00:00:32,187 --> 00:00:34,478
+to reach the floor and come back.
+
+11
+00:00:34,655 --> 00:00:37,901
+Park a car underneath, and that drops to four.
+
+12
+00:00:38,517 --> 00:00:41,881
+But one bad echo could make an empty space look full.
+
+13
+00:00:42,311 --> 00:00:44,996
+So I wait for three readings in a row.
+
+14
+00:00:45,239 --> 00:00:48,519
+At four scans a second, that takes half a second,
+
+15
+00:00:48,519 --> 00:00:51,097
+sometimes as much as three quarters.
+
+16
+00:00:51,406 --> 00:00:54,246
+I can try a light sensor, or pair the two,
+
+17
+00:00:54,246 --> 00:00:57,206
+and see how often I might get a false alarm.
+
+18
+00:00:58,182 --> 00:01:00,408
+Now, take a look at B12.
+
+19
+00:01:00,611 --> 00:01:03,645
+The driver sees the space number and the rate.
+
+20
+00:01:03,675 --> 00:01:07,227
+Two dollars an hour. One tap starts the clock.
+
+21
+00:01:08,163 --> 00:01:12,055
+Back on my floor plan, I can see both sides of that visit.
+
+22
+00:01:12,298 --> 00:01:14,653
+The car arrived at 2:14.
+
+23
+00:01:14,789 --> 00:01:17,855
+The session started a minute later. They’re paid up.
+
+24
+00:01:18,591 --> 00:01:21,441
+Two spaces over, it’s a different story.
+
+25
+00:01:21,817 --> 00:01:23,756
+I open B14.
+
+26
+00:01:24,066 --> 00:01:27,624
+There’s the payment. There’s the expiration at two o’clock.
+
+27
+00:01:27,773 --> 00:01:30,107
+And the sensor still shows a car.
+
+28
+00:01:30,643 --> 00:01:33,259
+That’s the space I’m walking to first.
+
+29
+00:01:34,541 --> 00:01:37,103
+Once I’ve checked it, I mark it reviewed.
+
+30
+00:01:37,373 --> 00:01:40,972
+The queue drops to three. The count stays at thirty.
+
+31
+00:01:41,268 --> 00:01:44,662
+Clearing a task doesn’t make a parking space available.
+
+32
+00:01:45,572 --> 00:01:48,614
+And if someone at the entrance asks where to park?
+
+33
+00:01:49,017 --> 00:01:52,907
+Up on the third floor, I can see nineteen spaces open.
+
+34
+00:01:53,283 --> 00:01:55,030
+That’s where I’d send them.
+
+35
+00:01:56,339 --> 00:01:59,024
+Raedam. Parking, space by space.
