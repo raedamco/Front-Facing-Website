@@ -88,11 +88,19 @@ img {
   z-index: -2;
   position: absolute;
   top: 50%;
-  right: 0;
+  right: 3.3%;
   transform: translateY(-50%);
+  width: 87%;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 38%, #000 94%, transparent),
+    linear-gradient(transparent, #000 11%, #000 89%, transparent);
+  mask-composite: intersect;
+}
+.scene img {
   width: 100%;
-  aspect-ratio: 1672/941;
-  background: url(media/parking.webp) center/cover;
+  height: auto;
+  display: block;
 }
 .hero:before {
   position: absolute;
@@ -102,19 +110,20 @@ img {
   background:
     linear-gradient(
       180deg,
-      #0b0a1199,
-      transparent 22%,
-      transparent 78%,
-      #0b0a11a8
+      #111115f5,
+      #11111594 8%,
+      transparent 23%,
+      transparent 79%,
+      #111115ef
     ),
     linear-gradient(90deg, #0b0913a8, transparent 69%);
 }
 .bay {
   position: absolute;
-  top: 43.5%;
-  height: 13.7%;
-  left: 57.4%;
-  right: 5.1%;
+  top: 37.65%;
+  bottom: 38%;
+  left: 54.6%;
+  right: 5.6%;
   background: #b8f96a23;
   border: 1.5px solid #b8f96acd;
   border-radius: 10px;
@@ -603,17 +612,14 @@ dialog video {
 }
 @media (min-width: 1800px) {
   .hero {
-    min-height: 50vw;
+    min-height: 52vw;
   }
   .intro {
     padding: 150px 0;
   }
 }
 @media (max-width: 1150px) {
-  .scene {
-    width: 1130px;
-    right: calc((100% - 1130px) * 0.75);
-  }
+
   .hero {
     min-height: 620px;
   }
@@ -650,12 +656,12 @@ dialog video {
   .intro {
     padding: 50px 0;
   }
-  .scene {
-    width: 1030px;
-    right: -120px;
+  .intro h1 {
+    font-size: 6.8vw;
   }
-  .beacon {
-    transform: translateX(-32px);
+  .actions {
+    max-width: 48%;
+    flex-wrap: wrap;
   }
   .eyebrow {
     font-size: 12px;
@@ -748,35 +754,18 @@ dialog video {
     background: #141316;
   }
   .scene {
-    width: 195%;
+    width: 199%;
+    mask-composite: add;
     position: relative;
     transform: none;
     right: auto;
     top: auto;
-    margin-left: -98%;
+    margin-left: -98.25%;
     order: 3;
-    height: 77vw;
-    background-size: 100% auto;
-    background-position: center;
+    mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent);
     z-index: -2;
   }
-  .scene:after {
-    position: absolute;
-    inset: 0;
-    content: "";
-    background: linear-gradient(
-      180deg,
-      #141316,
-      transparent 24%,
-      transparent 78%,
-      #141316
-    );
-  }
   .bay {
-    height: 19%;
-    top: 41.2%;
-    left: 57.4%;
-    right: 5.1%;
     border-radius: 7px;
   }
   .beacon {
@@ -789,18 +778,19 @@ dialog video {
     display: none;
   }
   .intro {
-    padding: 54px 0 10px;
+    padding: 54px 0 22px;
     order: 2;
   }
   .intro p {
     max-width: 28em;
     font-size: 18px;
   }
-  h1 {
+  .intro h1 {
     font-size: clamp(40px, 12.15vw, 83px);
     margin: 20px 0 23px;
   }
   .actions {
+    max-width: none;
     margin-top: 27px;
     gap: 22px;
     font-size: 15px;
@@ -929,4 +919,105 @@ dialog video {
   font-weight: 550;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.byline {
+  margin-top: 28px;
+  display: grid;
+  line-height: 1.5;
+}
+.byline strong {
+  font-weight: 600;
+}
+.byline span {
+  color: var(--gray);
+  font-size: 15px;
+}
+.coverage {
+  background: #eeefe9;
+}
+.coverage h2 {
+  margin: 22px 0 0;
+}
+.coverage ul {
+  margin: clamp(32px, 4vw, 68px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.coverage a {
+  display: grid;
+  grid-template-columns: 26% 1fr auto;
+  align-items: baseline;
+  gap: 3%;
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+}
+.coverage a:hover strong,
+.coverage a:focus-visible strong {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.publication,
+.headline {
+  display: grid;
+  gap: 7px;
+}
+.publication {
+  font-size: 16px;
+  font-weight: 560;
+}
+.publication time {
+  font: 13px/1.5 Mono, monospace;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+.headline strong {
+  font-weight: 535;
+  font-size: clamp(21px, 1.9vw, 32px);
+  line-height: 1.18;
+  letter-spacing: -0.038em;
+}
+.headline span {
+  color: var(--gray);
+  font-size: 16px;
+  max-width: 64ch;
+}
+.coverage a > [aria-hidden] {
+  color: var(--green);
+  font-size: 23px;
+}
+@media (max-width: 760px) {
+  .byline {
+    margin-top: 18px;
+  }
+  .coverage a {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 23px 0;
+  }
+  .publication {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1px 10px;
+    color: var(--green);
+    font-size: 14px;
+  }
+  .publication time {
+    font-size: 12px;
+  }
+  .coverage a > [aria-hidden] {
+    grid-row: 1;
+    grid-column: 2;
+    line-height: 1;
+  }
+  .headline {
+    grid-column: 1 / -1;
+  }
+  .headline span {
+    font-size: 15px;
+  }
 }

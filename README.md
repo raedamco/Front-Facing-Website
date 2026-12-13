@@ -34,7 +34,9 @@ A sensor looking for three consecutive readings at 250 ms intervals needs 500–
 
 ## The original venture
 
-Omar Waked and Sean Krivonogoff co-founded Raedam in Portland, Oregon. After losing half an hour to parking before a chemistry final, Omar wanted drivers to know where to go before entering a garage. [Portland State’s profile](https://insideportlandstate.pdx.edu/2021/02/24/portland-state-student-entrepreneur-creates-app-to-make-parking-easier/) describes his role as CEO, the Cube program and the product in development. [Demo Day coverage](https://www.pdx.edu/news/cube-program-provides-launchpad-student-entrepreneurs) documents the sensor concept.
+Omar Waked recalls missing a chemistry final after spending over an hour looking for parking at Portland State. He recruited a team of engineers, secured resources and led development through a campus pilot. He brought in co-founder and COO Sean Krivonogoff to coordinate daily work and help create the marketing materials.
+
+[Read Omar’s account](https://raedam-front-facing-website.web.app/#story) · [Portland Inno and university coverage](https://raedam-front-facing-website.web.app/#press) · [Original team and project history](https://github.com/raedamco/Front-Facing-Website/wiki/Origins)
 
 This is a reconstruction of that work. No customer data, payments or citations are involved.
 

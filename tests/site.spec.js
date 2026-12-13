@@ -109,3 +109,45 @@ test("the sensor tab opens the model and the lab links back to the film", async 
   await expect(page.locator("#sensor")).toHaveAttribute("aria-selected", "true");
   await expect(page.locator(".watch")).toHaveAttribute("href", "media/sensor.mp4");
 });
+
+test("the parking image keeps its natural proportions and the marker stays in the empty bay", async ({ page }) => {
+  await page.goto("/");
+  const image = page.locator(".scene img");
+  await image.evaluate((img) => img.decode());
+  const ratio = await image.evaluate((img) => img.naturalWidth / img.naturalHeight);
+  for (const width of [320, 390, 760, 768, 960, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const picture = await image.boundingBox();
+    const bay = await page.locator(".bay").boundingBox();
+    const badge = await page.locator(".beacon").boundingBox();
+    expect(picture.width / picture.height).toBeCloseTo(ratio, 3);
+    expect((bay.y - picture.y) / picture.height).toBeGreaterThan(0.36);
+    expect((bay.y + bay.height - picture.y) / picture.height).toBeLessThan(0.64);
+    expect((badge.x + badge.width / 2 - picture.x) / picture.width).toBeCloseTo(0.745, 2);
+    expect(bay.x).toBeGreaterThanOrEqual(0);
+    expect(bay.x + bay.width).toBeLessThanOrEqual(width);
+    expect(badge.width).toBeLessThan(bay.width);
+    const cta = await page.locator(".secondary").boundingBox();
+    expect(cta.x + cta.width < bay.x || cta.y + cta.height < bay.y).toBe(true);
+  }
+});
+
+test("the press archive links to the original publications and the founder's own account is separate", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("footer")).not.toContainText("Credits");
+  await page.locator('footer a[href="#press"]').click();
+  await expect(page.getByRole("heading", { name: "Raedam in the news." })).toBeInViewport();
+  const links = page.locator("#press li a");
+  await expect(links).toHaveCount(5);
+  expect(await links.evaluateAll((links) => links.map((a) => a.hostname))).toEqual([
+    "www.bizjournals.com",
+    "www.pdx.edu",
+    "insideportlandstate.pdx.edu",
+    "www.pdx.edu",
+    "web.archive.org",
+  ]);
+  await expect(page.locator("#story .press")).toHaveAttribute(
+    "href",
+    "https://omarwaked.com/writing/why-raedam-failed",
+  );
+});
