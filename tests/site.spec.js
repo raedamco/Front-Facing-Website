@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-const tabs = ["enforcement", "driver", "admin", "sensor"];
+const tabs = ["driver", "admin", "enforcement", "sensor"];
 test("tour plays, pauses on dismiss, and returns focus", async ({ page }) => {
   await page.goto("/");
   const play = page.locator(".play");
@@ -9,7 +9,7 @@ test("tour plays, pauses on dismiss, and returns focus", async ({ page }) => {
     .poll(() => page.locator("video").evaluate((v) => v.currentTime))
     .toBeGreaterThan(0);
   expect(await page.locator("video").evaluate((v) => v.duration)).toBeCloseTo(
-    120,
+    73,
     0,
   );
   await page.keyboard.press("Escape");
@@ -84,7 +84,7 @@ test("the original team is visible and credits each contributor", async ({ page 
     ["Sean Krivonogoff", "Co-founder & COO"],
     ["Aaron Price", "Electrical Engineer"],
     ["Anthony Bruno", "Electrical Engineer"],
-    ["Ciera Maiava", "Electrical Engineer"],
+    ["Ciera Maiava", "Hardware Engineer"],
     ["Dharshanika Selvakumar", "Electrical Engineer"],
     ["Miles Breslin", "Hardware Engineer"],
     ["Ryan Szto", "Mechanical Engineer"],
@@ -150,4 +150,19 @@ test("the press archive links to the original publications and the founder's own
     "href",
     "https://omarwaked.com/writing/why-raedam-failed",
   );
+});
+
+test("the visit opens with the driver and distinguishes artwork from app screens", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#driver")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#demo")).toHaveAttribute("aria-labelledby", "driver");
+  await expect(page.locator(".watch")).toHaveAttribute("href", "media/driver.mp4");
+  await expect(page.locator("#story")).toContainText("30 minutes");
+  await expect(page.locator("#story")).toContainText("nearly missed it");
+  await expect(page.locator(".panorama img")).toHaveAttribute("alt", /Mount Hood/);
+  await page.locator("#sensor").click();
+  await expect(page.locator(".preview img")).toHaveAttribute("alt", /overhead parking sensor/);
+  await page.locator(".secondary").click();
+  await expect(page.locator("#driver")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#launch")).toHaveAttribute("href", "https://github.com/raedamco/Apps");
 });

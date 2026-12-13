@@ -1,20 +1,25 @@
-# A shift at Riverplace Garage
+# Finding B12
 
-[Watch the two-minute film](https://raedam-front-facing-website.web.app/media/raedam.mp4) · [Read the captions](../public/media/raedam.srt) · [Meet the team](https://raedam-front-facing-website.web.app/#team) · [Media credits](../public/credits.txt)
+[Watch the 1:13 film](https://raedam-front-facing-website.web.app/media/raedam.mp4) · [Read the captions](../public/media/raedam.srt) · [Meet the team](https://raedam-front-facing-website.web.app/#team) · [Media sources](../public/credits.txt)
 
-It’s Friday afternoon in Portland. The attendant on level two has four spaces to check. Which one should they walk to first?
+A driver has a meeting at Portland State. Before heading out, they compare the price of parking with the length of the walk. Once they park, the garage office sees a different side of the same visit.
 
-| Time | What happens on screen |
+| Time | What happens |
 | --- | --- |
-| 00:00 | A view from above introduces the garage. It’s 2:18 PM. |
-| 00:08 | The floor plan shows 30 cars in 40 spaces. B14’s paid hour ended at 2 PM, 18 minutes ago. |
-| 00:26 | [Watch the sensor chapter](https://raedam-front-facing-website.web.app/media/sensor.mp4). At 343 m/s, an echo from a floor 2.058 m away takes 12 ms to return. A roof 0.686 m away returns it in 4 ms. The return trip doubles the distance traveled. |
-| 00:42 | In the [sensor lab](https://raedam-front-facing-website.web.app/lab/), three matching observations spaced 250 ms apart take 500–750 ms from arrival. The first scan can take up to one interval. Compare the estimates for light alone and paired sensing. |
-| 00:58 | The [iPhone app](https://raedam-front-facing-website.web.app/media/driver.mp4) shows B12 and the rate of $2 an hour. The driver starts the meter. The separate app recording continues to the $1.50 receipt for 45 minutes. |
-| 01:08 | The attendant checks [B12](https://theory-parking.web.app/?space=B12). The sensor reported a car at 2:14 and the paid session began at 2:15. |
-| 01:18 | Two spaces over, [B14](https://theory-parking.web.app/?space=B14) still reports a car after the payment expired. The attendant goes to check in person. |
-| 01:34 | The attendant [marks B14 reviewed](https://raedam-front-facing-website.web.app/media/enforcement.mp4). Three checks remain. The 30 occupied spaces stay occupied. |
-| 01:45 | A visitor wants directions. [Operations](https://raedam-front-facing-website.web.app/media/admin.mp4) shows 21 cars out of 40 spaces on level three, leaving 19 open. |
-| 01:56 | The film closes on the aerial view and the Raedam wordmark. |
+| 00:00 | The [iPhone garage finder](https://raedam-front-facing-website.web.app/media/driver.mp4) shows walking times, hourly rates and openings near Portland State. |
+| 00:12 | The closest option costs $3.50 an hour and leaves a four-minute walk. The driver chooses Riverplace Garage for $2 an hour, an eight-minute walk and 36 available spaces. |
+| 00:24 | Level 2 has 11 openings. The driver picks B12 by the stairs. |
+| 00:33 | The driver starts the meter. Ten spaces remain open on Level 2 and 35 in the garage. |
+| 00:36 | In the office, [B12](https://theory-parking.web.app/?space=B12) has two time stamps. The sensor detected occupancy at 2:14 PM. The parking session began at 2:15 PM. |
+| 00:48 | Staff have four [spaces to check](https://raedam-front-facing-website.web.app/media/enforcement.mp4) among 30 occupied on Level 2. Fewer routine checks could lower operating costs. The [operations dashboard](https://raedam-front-facing-website.web.app/media/admin.mp4) helps staff direct the next driver to Level 3, where 19 spaces are open. |
+| 01:02–01:10 | The driver stops the meter. A 45-minute visit costs $1.50, and B12 opens up again. |
 
-The film uses a fictional shift, licensed footage and captures of the software. The Phantom VIII photograph illustrates vehicle height. The echo times are simulated. For a reproducible run through the local receiver, [replay four packets](https://github.com/raedamco/Firmware#try-it-without-hardware).
+The film uses licensed stock footage, an iOS Simulator recording and captures of the browser dashboards. ElevenLabs’ Joe voice narrates the story. The garage and sessions are fictional. The app and dashboards run independently, so ending a visit on the phone leaves the office demo at its original time.
+
+## Try the sensor lab separately
+
+What if a driver stays only ten minutes? Choose **Quick stop** in the [sensor lab](https://raedam-front-facing-website.web.app/lab/) and require three matching readings. With ideal readings a minute apart, the sensor confirms occupancy in two to three minutes. With five minutes between readings, the third scan comes ten to fifteen minutes after arrival. The driver can leave before the system confirms the visit.
+
+Change the hourly price, stay length, daily visits and share of unseen time that goes unpaid. If the driver pays for the whole visit, slow detection alone costs no fare. The calculator estimates a scenario. It cannot establish actual lost revenue.
+
+[Watch the sensor demonstration](https://raedam-front-facing-website.web.app/media/sensor.mp4) · [Compare sensor accuracy](https://raedam-front-facing-website.web.app/lab/#technical) · [Replay four packets locally](https://github.com/raedamco/Firmware#try-it-without-hardware)

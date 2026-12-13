@@ -3,7 +3,7 @@ const catalog = {
     name: "Enforcement",
     image: "enforcement",
     title: "Which spaces need a closer look?",
-    copy: "Compare the floor plan with paid sessions. Check B12 for a valid session, then open B14 to see why it landed in the review queue.",
+    copy: "The floor has 30 cars and just four spaces to check. See why the team can skip B12 and take a closer look at B14.",
     alt: "Enforcement dashboard with a floor plan and four sessions for review",
     action: "Open enforcement",
     link: "https://theory-parking.web.app/",
@@ -11,9 +11,9 @@ const catalog = {
   driver: {
     name: "Driver app",
     image: "arrival",
-    title: "Start a session at B12.",
-    copy: "Check the hourly rate and start the timer. The iOS walkthrough skips ahead to show the running total and a receipt for 45 minutes of parking.",
-    alt: "The iOS app showing B12 on a garage map and a rate of two dollars an hour",
+    title: "Where should I park?",
+    copy: "Compare prices, walking times and open spaces near Portland State. Pick a spot by the stairs, start the meter and see the receipt for a 45-minute visit.",
+    alt: "Raedam on iPhone comparing three garages near Portland State by hourly rate, walking time and available spaces",
     action: "View iOS source",
     link: "https://github.com/raedamco/Apps",
   },
@@ -21,7 +21,7 @@ const catalog = {
     name: "Operations",
     image: "admin",
     title: "How full is the garage?",
-    copy: "Compare three levels at Riverplace, check the week’s occupancy and find sensors running low on battery. Export a snapshot or switch garages.",
+    copy: "Point the next driver to the floor with the most room. Compare occupancy across three levels, spot low batteries and export a snapshot of all 120 spaces.",
     alt: "Facility dashboard showing occupancy, available spaces and a floor breakdown",
     action: "Open operations",
     link: "https://raedam-internal.web.app/",
@@ -29,9 +29,9 @@ const catalog = {
   sensor: {
     name: "Sensor lab",
     image: "sensor",
-    title: "How fast should a sensor scan?",
-    copy: "Compare five sensor setups. Adjust the scan interval and see how often the model misses a brief stop or reports a car in an empty space.",
-    alt: "A black Rolls-Royce Phantom VIII at night, photographed by Damian B Oh",
+    title: "Could a sensor miss an entire visit?",
+    copy: "Try a ten-minute stop and a full day at work. Change how often the sensor scans to see when a delay could cost a fare or keep an empty space off the map.",
+    alt: "An overhead parking sensor with a green light above an empty space between two cars",
     action: "Open the sensor lab",
     link: "/lab/",
   },
@@ -60,7 +60,7 @@ function choose(tab) {
   screenshot.src = "media/" + item.image + ".webp";
   screenshot.alt = item.alt;
   preview.href = screenshot.src;
-  preview.setAttribute("aria-label", "Enlarge " + item.name + " screenshot");
+  preview.setAttribute("aria-label", "Enlarge " + item.name + " image");
 }
 tabs.forEach((tab, i) => {
   tab.addEventListener("click", () => choose(tab));

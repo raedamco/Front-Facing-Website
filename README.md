@@ -1,40 +1,42 @@
 # Raedam · Parking, space by space
 
-**A sign says the garage has ten open spaces. Which ten?** Raedam set out to answer that question with a sensor above each space, an app for the driver and a floor plan for garage staff.
+**A meeting at Portland State starts soon. Is a shorter walk worth $1.50 more an hour?** With Raedam, a driver could compare garages before leaving home, find an open space by the stairs and pay for the time parked. Garage staff could see which occupied spaces needed a closer look.
 
 [![Browser checks](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml/badge.svg)](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml)
 [**Visit Raedam**](https://raedam-front-facing-website.web.app/) · [Try enforcement](https://theory-parking.web.app/) · [Open operations](https://raedam-internal.web.app/) · [Project wiki](https://github.com/raedamco/Front-Facing-Website/wiki)
 
-[![The sensor lab, a parking session and a garage review](docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
+[![Finding B12, from choosing a garage to checking the receipt](docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
 
-**[Watch the two-minute product tour](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [MP4](public/media/raedam.mp4) · [Text walkthrough](docs/tour.md) · [Captions](https://raedam-front-facing-website.web.app/media/raedam.srt)
+**[Watch Finding B12 (1:13)](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [MP4](public/media/raedam.mp4) · [Text walkthrough](docs/tour.md) · [Captions](https://raedam-front-facing-website.web.app/media/raedam.srt)
 
-At 2:18 on Friday, four spaces need a check. B14’s paid hour ended at two. Is the car still there? Follow an attendant from the review queue to the garage floor, then see why marking the space reviewed leaves the occupancy count at 30.
+Riverplace Garage has 36 openings and costs $2 an hour. The driver chooses B12 on Level 2. In the office, staff see the sensor report occupancy at 2:14 PM and a paid session start at 2:15. Four of the 30 occupied spaces on that floor need a check. B12 is already accounted for.
 
-The film combines live-action footage, a [Phantom VIII photograph by Damian B Oh](https://raedam-front-facing-website.web.app/credits.txt) and captures of the rebuilt applications. The demos run independently with fictional parking sessions and sensor readings.
+The film pairs [licensed footage](https://raedam-front-facing-website.web.app/credits.txt) with an iOS Simulator recording of the SwiftUI app and captures of the two browser dashboards. ElevenLabs’ Joe voice narrates. The apps use matching fictional records and run independently.
 
 | | | | |
 | :--: | :--: | :--: | :--: |
-| [![Phantom VIII by Damian B Oh](docs/sensor.webp)](public/media/sensor.mp4) | [![An arrival on iOS](docs/driver.webp)](public/media/driver.mp4) | [![An attendant reviews B14](docs/enforcement.webp)](public/media/enforcement.mp4) | [![Occupancy across three floors](docs/admin.webp)](public/media/admin.mp4) |
-| **Detect.** Compare ultrasound, light and paired readings. | **Park.** A driver checks B12 and starts the meter. | **Review.** A nearby session has expired. The car is still there. | **Maintain.** A low battery needs attention on level one. |
+| [![B12 by the stairs in the driver app](docs/driver.webp)](public/media/driver.mp4) | [![Occupancy across three floors](docs/admin.webp)](public/media/admin.mp4) | [![The paid space on the floor plan](docs/enforcement.webp)](public/media/enforcement.mp4) | [![Sensor demonstration](docs/sensor.webp)](public/media/sensor.mp4) |
+| **Park.** Compare three garages and park in B12. | **Direct.** Level 3 has 19 open spaces. | **Review.** B14 is occupied after its session expires. | **Detect.** Compare ultrasound, light and paired readings. |
 
-## How often should a parking sensor scan?
+## Could a ten-minute visit go unseen?
 
-[![Scan interval, estimated miss rate and response time for a single parking space](docs/lab.png)](https://raedam-front-facing-website.web.app/lab/)
+[![Editable parking stay, scan interval and estimated missed revenue](docs/lab.png)](https://raedam-front-facing-website.web.app/lab/)
 
 **[Try the sensor lab](https://raedam-front-facing-website.web.app/lab/)** · [Work through the math](https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md) · [Build the Arduino examples](https://github.com/raedamco/Firmware/blob/master/docs/arduino.md)
 
-A sensor looking for three consecutive readings at 250 ms intervals needs 500–750 ms to confirm a perfect signal. Double the interval and it needs 1–1.5 seconds. Try a 1.5-second stop in the lab, then change the noise level or switch to a light sensor. The calculator separates missed arrivals, false confirmations and missing readings. All rates are estimates under editable assumptions.
+Choose **Quick stop** in the separate lab. With three consecutive matching readings, a one-minute scan interval confirms a ten-minute stay in two to three minutes under ideal conditions. At five minutes between scans, the third reading would arrive ten to fifteen minutes after arrival. The driver can leave before confirmation.
+
+Change the stay, rate, daily visits and unpaid share to estimate how much revenue the delay could affect. Set the unpaid share to zero if drivers already pay from arrival. The [accuracy experiment](https://raedam-front-facing-website.web.app/lab/#technical) separately models faulty readings, false confirmations and short response deadlines.
 
 ## Spend a minute in Riverplace Garage
 
-- Open [space B12](https://theory-parking.web.app/?space=B12). The sensor saw a car at 2:14 PM. The driver started a session one minute later.
+- Open [space B12](https://theory-parking.web.app/?space=B12). The sensor detected occupancy at 2:14 PM. The driver started a session one minute later.
 - Compare [space B14](https://theory-parking.web.app/?space=B14). The session ended 18 minutes ago. Mark it reviewed and watch the queue drop from four to three while the number of occupied spaces stays the same.
 - Check [facility operations](https://raedam-internal.web.app/). Look for the two low batteries, inspect A07 and simulate a replacement. Export a CSV to examine all 120 readings.
 
 ## The original venture
 
-Omar Waked recalls missing a chemistry final after spending over an hour looking for parking at Portland State. He recruited a team of engineers, secured resources and led development through a campus pilot. He brought in co-founder and COO Sean Krivonogoff to coordinate daily work and help create the marketing materials.
+Omar Waked spent [half an hour looking for parking at Portland State](https://www.pdx.edu/news/cube-program-provides-launchpad-student-entrepreneurs). He arrived late and [nearly missed his chemistry final](https://insideportlandstate.pdx.edu/2021/02/24/portland-state-student-entrepreneur-creates-app-to-make-parking-easier/). He recruited a team of engineers, secured resources and led development through a campus pilot. He brought in co-founder and COO Sean Krivonogoff to coordinate daily work and help create the marketing materials.
 
 [Read Omar’s account](https://raedam-front-facing-website.web.app/#story) · [Portland Inno and university coverage](https://raedam-front-facing-website.web.app/#press) · [Original team and project history](https://github.com/raedamco/Front-Facing-Website/wiki/Origins)
 
@@ -45,20 +47,22 @@ This is a reconstruction of that work. No customer data, payments or citations a
 | Component | Implementation | Start here |
 | --- | --- | --- |
 | [Sensor firmware](https://github.com/raedamco/Firmware) | Arduino, ESP32, C++, UDP, Node.js | [Follow four echoes](https://github.com/raedamco/Firmware/blob/master/docs/engineering.md) |
-| [Driver app](https://github.com/raedamco/Apps) | SwiftUI, a local meter and an emulator-tested service | [Calculate the cost of a visit](https://github.com/raedamco/Apps/blob/master/Raedam/Raedam/Driver/Visit.swift) |
+| [Driver app](https://github.com/raedamco/Apps) | SwiftUI garage finder, floor plan, local meter and emulator-tested service | [Calculate the cost of a visit](https://github.com/raedamco/Apps/blob/master/Raedam/Raedam/Driver/Visit.swift) |
 | [Enforcement](https://github.com/raedamco/Software) | React, TypeScript, SVG floor plan | [Review and occupancy states](https://github.com/raedamco/Software/blob/master/docs/console.md) |
 | [Operations](https://github.com/raedamco/Admin-Website) | Browser JavaScript, SVG trends, CSV export | [Read the snapshot](https://github.com/raedamco/Admin-Website/blob/master/docs/operations.md) |
 | [This site](public/) | Static HTML, CSS and JavaScript | [Run the tour locally](#run-the-tour-locally) |
 
 ## Screenshots
 
-[![Raedam landing page with B12 marked available](docs/landing.jpg)](https://raedam-front-facing-website.web.app/)
+[![Raedam landing page and garage finder walkthrough](docs/landing.jpg)](https://raedam-front-facing-website.web.app/)
 
 [Phone layout](docs/landing-mobile.jpg) · [Floor plan](public/media/enforcement.webp) · [Facility overview](public/media/admin.webp) · [Driver receipt](public/media/receipt.webp)
 
+The sensor illustration is generated artwork. [Media details](public/credits.txt) include the source and license for the resized Portland panorama.
+
 ## Run the tour locally
 
-Use Node.js 24 or newer for development. The published site needs no build, SDK or API key.
+Use Node.js 24 or newer for development. The published site needs no build, SDK or API key. It serves Geist and Geist Mono locally under their [font](public/geist-license.txt) [licenses](public/mono-license.txt).
 
 ```sh
 git clone https://github.com/raedamco/Front-Facing-Website.git
@@ -79,7 +83,7 @@ Open [localhost on port 4180](http://127.0.0.1:4180). The [tests](tests/site.spe
 | Sean Krivonogoff | Co-founder & COO |
 | Aaron Price | Electrical Engineer |
 | Anthony Bruno | Electrical Engineer |
-| Ciera Maiava | Electrical Engineer |
+| Ciera Maiava | Hardware Engineer |
 | Dharshanika Selvakumar | Electrical Engineer |
 | Miles Breslin | Hardware Engineer |
 | Ryan Szto | Mechanical Engineer |
@@ -87,7 +91,3 @@ Open [localhost on port 4180](http://127.0.0.1:4180). The [tests](tests/site.spe
 | Ryan Dean Kirkpatrick | Software Engineer |
 
 [Project history and team roles](https://github.com/raedamco/Front-Facing-Website/wiki/Origins)
-
-## Credits
-
-[Film, photography and audio credits](public/credits.txt). The Portland panorama is Matt Jones’s photo from the original site. The parking deck is generated artwork. The screen captures show the rebuilt applications. Geist and Geist Mono are self-hosted under their [font](public/geist-license.txt) [licenses](public/mono-license.txt).

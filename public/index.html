@@ -12,7 +12,7 @@
     <meta property="og:title" content="Raedam — Parking, space by space" />
     <meta
       property="og:description"
-      content="From a sensor above the car to a session on the garage floor. Watch the product tour and try the enforcement and operations demos."
+      content="Find a garage, see which spaces are free and pay for your stay. Follow one driver and the team behind the desk."
     />
     <meta
       property="og:image"
@@ -79,15 +79,15 @@
           </div>
           <h1 id="title">Parking,<br /><em>space by space.</em></h1>
           <p>
-            Raedam paired a sensor in each parking space with a driver app and a
-            floor plan for garage staff.
+            Find an open space before you leave. Compare the walk and the price,
+            then pay from your phone.
           </p>
           <div class="actions">
             <a class="button play" data-film="raedam" href="media/raedam.mp4"
-              ><i aria-hidden="true"></i>Watch the tour <small>2:00</small></a
+              ><i aria-hidden="true"></i>Watch the tour <small>1:13</small></a
             >
-            <a class="secondary" href="https://theory-parking.web.app/"
-              >Try enforcement <span aria-hidden="true">↗</span></a
+            <a class="secondary" href="#driver"
+              >Explore the app <span aria-hidden="true">↓</span></a
             >
           </div>
         </div>
@@ -100,27 +100,18 @@
       <section id="demos" class="wrap section">
         <div class="eyebrow">01 &nbsp; / &nbsp; Product demos</div>
         <div class="heading">
-          <h2>Inside the garage.</h2>
+          <h2>One visit, two views.</h2>
           <p>
-            Try the dashboards or watch a walkthrough. All parking sessions and
-            sensor readings are simulated.
+            Follow a driver to B12, then see the same space from the garage office.
+            The demos use simulated visits and sensor readings.
           </p>
         </div>
         <div class="tabs" role="tablist" aria-label="Product demos">
           <button
             role="tab"
-            id="enforcement"
-            aria-controls="demo"
-            aria-selected="true"
-          >
-            Enforcement
-          </button>
-          <button
-            role="tab"
             id="driver"
             aria-controls="demo"
-            aria-selected="false"
-            tabindex="-1"
+            aria-selected="true"
           >
             Driver app
           </button>
@@ -135,55 +126,63 @@
           </button>
           <button
             role="tab"
+            id="enforcement"
+            aria-controls="demo"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Enforcement
+          </button>
+          <button
+            role="tab"
             id="sensor"
             aria-controls="demo"
             aria-selected="false"
             tabindex="-1"
           >
-            Sensors
+            Sensor lab
           </button>
         </div>
         <div
           class="showcase"
           id="demo"
           role="tabpanel"
-          aria-labelledby="enforcement"
+          aria-labelledby="driver"
         >
           <div class="info">
-            <h3>Which spaces need a closer look?</h3>
+            <h3>Where should I park?</h3>
             <p>
-              Compare the floor plan with paid sessions. Check B12 for a valid
-              session, then open B14 to see why it landed in the review queue.
+              Compare prices, walking times and open spaces near Portland State. Pick a spot by the stairs, start the meter and see the receipt for a 45-minute visit.
             </p>
             <a
               id="launch"
               class="button dark"
-              href="https://theory-parking.web.app/"
-              >Open enforcement <span aria-hidden="true">↗</span></a
+              href="https://github.com/raedamco/Apps"
+              >View iOS source <span aria-hidden="true">↗</span></a
             >
             <a
               class="watch"
-              data-film="enforcement"
-              href="media/enforcement.mp4"
+              data-film="driver"
+              href="media/driver.mp4"
               ><i aria-hidden="true"></i>Watch walkthrough</a
             >
           </div>
           <a
             class="preview"
-            href="media/enforcement.webp"
-            aria-label="Enlarge enforcement screenshot"
+            href="media/arrival.webp"
+            aria-label="Enlarge Driver app image"
             ><img
-              width="1440"
-              height="900"
-              alt="Enforcement dashboard with a floor plan and four sessions for review"
-              src="media/enforcement.webp"
+              width="804"
+              height="1748"
+              alt="Raedam on iPhone comparing three garages near Portland State by hourly rate, walking time and available spaces"
+              src="media/arrival.webp"
             /><span aria-hidden="true">⤢</span></a
           >
         </div>
         <noscript
           ><p>
             <a href="https://raedam-internal.web.app/">Operations demo</a> ·
-            <a href="media/driver.mp4">Driver video</a> ·
+            <a href="https://theory-parking.web.app/">Enforcement demo</a> ·
             <a href="media/sensor.mp4">Sensor video</a> · <a href="/lab/">Sensor lab</a>
           </p></noscript
         >
@@ -191,40 +190,40 @@
       <section id="system" class="system section">
         <div class="wrap">
           <div class="eyebrow">02 &nbsp; / &nbsp; How it worked</div>
-          <h2>From an echo to a parking session.</h2>
+          <h2>From finding a spot to freeing it up.</h2>
           <div class="sequence">
             <article>
               <span>01</span>
-              <h3>Detect a car</h3>
+              <h3>Choose a garage</h3>
               <p>
-                A sensor above the space sends a pulse of sound. When a car
-                pulls in, the echo comes back sooner. How often should it scan?
-              </p>
-              <a href="/lab/"
-                >Compare sensor accuracy <b>↗</b></a
-              >
-            </article>
-            <article>
-              <span>02</span>
-              <h3>Start the clock</h3>
-              <p>
-                The driver checks the space number and hourly rate on their
-                phone, starts the session and sees the cost as time passes.
+                Walk four minutes farther and save $1.50 an hour. The app
+                shows which floor has room and where to park near the stairs.
               </p>
               <a href="media/driver.mp4" data-film="driver"
                 >Watch the app <b>↗</b></a
               >
             </article>
             <article>
-              <span>03</span>
-              <h3>Review a mismatch</h3>
+              <span>02</span>
+              <h3>Skip a routine check</h3>
               <p>
-                When a space is occupied after a session expires, the floor plan
-                flags it. A staff member decides what to do next.
+                The sensor sees a car at B12. A minute later the driver starts
+                a session. Staff can spend their time on the four spaces
+                that still need a check.
               </p>
-              <a href="https://theory-parking.web.app/?space=B14"
-                >Inspect B14 <b>↗</b></a
+              <a href="https://theory-parking.web.app/?space=B12"
+                >See B12 in the garage <b>↗</b></a
               >
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Show the next opening</h3>
+              <p>
+                When the car leaves, the sensor confirms the space is clear.
+                A slow update can send a waiting driver past an empty spot.
+                See what that delay could cost.
+              </p>
+              <a href="/lab/">Try the sensor lab <b>↗</b></a>
             </article>
           </div>
         </div>
@@ -233,7 +232,7 @@
         <div class="eyebrow">03 &nbsp; / &nbsp; Our story</div>
         <div class="history">
           <div>
-            <h2>It started with<br />a missed final.</h2>
+            <h2>Half an hour<br />to park.</h2>
             <div class="byline">
               <strong>Omar Waked</strong>
               <span>Co-founder &amp; CEO</span>
@@ -241,8 +240,9 @@
           </div>
           <div>
             <p>
-              I spent over an hour looking for parking at Portland State and
-              missed my chemistry final. I kept coming back to one question.
+              I spent 30 minutes looking for parking at Portland State. I got to
+              my chemistry final late and nearly missed it. I kept coming back
+              to one question.
               If a garage could tell me how many spaces were open, why couldn’t
               it tell me where they were?
             </p>
@@ -294,7 +294,7 @@
             </div>
             <div>
               <dt>Ciera Maiava</dt>
-              <dd>Electrical Engineer</dd>
+              <dd>Hardware Engineer</dd>
             </div>
             <div>
               <dt>Dharshanika Selvakumar</dt>
@@ -318,13 +318,15 @@
             </div>
           </dl>
         </section>
-        <img
+        <a href="credits.txt" aria-label="Portland photograph by Truflip99, source and license" class="panorama">
+          <img
           src="media/portland.webp"
           loading="lazy"
-          alt="Portland skyline seen across the river"
-          width="1760"
-          height="439"
-        />
+          alt="Downtown Portland and Mount Hood seen from Pittock Mansion"
+          width="2440"
+          height="958"
+          />
+        </a>
       </section>
       <section class="coverage" id="press" aria-labelledby="press-heading">
         <div class="wrap section">

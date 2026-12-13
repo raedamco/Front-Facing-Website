@@ -436,7 +436,7 @@ h2 {
   content: "";
   grid-area: 1/1;
   width: 27%;
-  aspect-ratio: 117/240;
+  aspect-ratio: 201/437;
   justify-self: start;
   border-radius: 10% / 5%;
   background: url(media/parked.webp) center/cover;
@@ -498,6 +498,9 @@ footer {
 .history p {
   font-size: clamp(18px, 1.45vw, 24px);
   margin-bottom: 20px;
+}
+.panorama {
+  display: block;
 }
 .story img {
   width: 100%;
@@ -823,6 +826,7 @@ dialog video {
   .story img {
     height: 220px;
     object-fit: cover;
+    object-position: 40% 50%;
     margin-top: 36px;
   }
   .preview {

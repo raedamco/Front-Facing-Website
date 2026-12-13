@@ -907,3 +907,370 @@ footer {
     font-size: 16px;
   }
 }
+
+/* Time and collection estimates */
+.intro {
+  position: relative;
+  margin-block: 32px 25px;
+}
+.intro p {
+  max-width: min(75ch, 75%);
+}
+.skip-lab {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  font-weight: 540;
+  color: var(--green);
+}
+.visit-layout {
+  display: grid;
+  grid-template-columns: minmax(335px, 31%) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.scenario button[type="reset"],
+.limits a {
+  font-size: 14px;
+  font-weight: 580;
+  color: var(--green);
+}
+.presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-block: 20px;
+  gap: 5px;
+}
+.presets button {
+  border-radius: 10px;
+  background: #f1f2ee;
+  padding: 11px 2px;
+  font-weight: 550;
+  font-size: 14px;
+}
+.presets span {
+  display: block;
+  font-size: 12px;
+  opacity: 0.83;
+  margin-top: 2px;
+}
+.presets button:hover {
+  background: #e0eddc;
+}
+.presets button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.visit-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.visit-inputs label {
+  font-size: 14px;
+  font-weight: 530;
+}
+.visit-inputs input,
+.visit-inputs select {
+  display: block;
+  background: white;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  font-size: 16px;
+  border-radius: 9px;
+  border: 1px solid #d3d5cc;
+  margin-top: 6px;
+  height: 43px;
+}
+.visit-inputs input {
+  cursor: text;
+}
+.visit-inputs input:invalid {
+  border-color: #b13318;
+}
+.scenario .control {
+  margin-top: 19px;
+}
+#fare {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.visit-results {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.forecast {
+  background: var(--ink);
+  color: white;
+  border-radius: 18px;
+  padding: 24px 28px;
+}
+.visit-figures {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+.visit-figures strong {
+  display: block;
+  font-size: clamp(26px, 3vw, 44px);
+  letter-spacing: -0.052em;
+  line-height: 1.15;
+  color: var(--lime);
+}
+.visit-figures div + div strong {
+  color: white;
+}
+.visit-figures span,
+.clock-key {
+  font-size: 14px;
+  color: #e1ddea;
+}
+.timeline {
+  height: 15px;
+  background: var(--lime);
+  border-radius: 4px;
+  overflow: hidden;
+}
+#unseen {
+  height: 100%;
+  background: var(--amber);
+}
+.clock-key {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  margin-top: 5px;
+}
+#clock-start {
+  color: var(--amber);
+}
+#clock-end {
+  text-align: right;
+}
+.scan-label {
+  font-weight: 550;
+  font-size: 14px;
+  margin-block: 18px 8px;
+}
+#speeds {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 5px;
+}
+#speeds button {
+  font-size: 14px;
+  border-radius: 7px;
+  font-weight: 530;
+  background: #383146;
+  min-height: 39px;
+  letter-spacing: -0.01em;
+}
+#speeds button:hover {
+  background: #4c425e;
+}
+#speeds button[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--ink);
+}
+.visit-results .insight {
+  padding: 17px 23px;
+}
+.visit-results .insight p {
+  margin-top: 4px;
+}
+.money {
+  padding-block: 17px;
+}
+.money strong {
+  font-size: clamp(23px, 2.1vw, 34px);
+  overflow-wrap: anywhere;
+}
+.money section:nth-child(2) strong {
+  color: var(--green);
+}
+.context {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-block: 30px;
+}
+.context h3 {
+  font-size: 20px;
+}
+.context p {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+#technical {
+  padding-top: 26px;
+  margin: 40px 0 24px;
+}
+#technical h2 {
+  margin-bottom: 7px;
+}
+#technical .lead {
+  max-width: 90ch;
+}
+@media (min-width: 981px) and (max-width: 1160px) {
+  .forecast {
+    padding: 20px;
+  }
+  #speeds button {
+    font-size: 12px;
+  }
+  .scenario {
+    padding: 17px;
+  }
+}
+@media (max-width: 980px) {
+  .visit-layout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .scenario {
+    display: block;
+    padding: 20px;
+  }
+  .visit-inputs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #speeds button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 680px) {
+  .intro {
+    margin-block: 22px 18px;
+  }
+  .intro p {
+    max-width: none;
+  }
+  .skip-lab {
+    position: static;
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  .visit-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .visit-inputs label {
+    font-size: 13px;
+  }
+  .scenario,
+  .forecast {
+    padding: 17px;
+  }
+  .presets {
+    margin-block: 14px;
+  }
+  .presets button {
+    font-size: 13px;
+  }
+  .forecast h2 {
+    font-size: 17px;
+  }
+  .visit-figures {
+    margin: 17px 0;
+    gap: 8px;
+  }
+  .visit-figures strong {
+    font-size: clamp(19px, 5.8vw, 28px);
+  }
+  .visit-figures span,
+  .clock-key {
+    font-size: 12px;
+    display: block;
+  }
+  .clock-key {
+    display: flex;
+  }
+  #speeds {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #speeds button {
+    font-size: 14px;
+  }
+  .context {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .money strong {
+    font-size: 20px;
+    max-width: 40vw;
+  }
+}
+
+#guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 36px;
+  margin-top: 24px;
+  padding: clamp(18px, 2vw, 32px);
+}
+#guide h2,
+#guide h3,
+.market h3 {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+#guide p,
+.market p {
+  font-size: 15px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+#guide label,
+#guide select,
+#apply-scan {
+  font-size: 14px;
+  font-weight: 560;
+}
+#guide label {
+  display: inline-block;
+  margin: 17px 12px 0 0;
+}
+#guide select,
+#apply-scan {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 14px;
+  width: auto;
+  border-radius: 8px;
+}
+#guide select {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  appearance: auto;
+}
+#apply-scan {
+  color: white;
+  background: var(--green);
+}
+#apply-scan:hover {
+  background: var(--ink);
+}
+.market {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.market a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  #guide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

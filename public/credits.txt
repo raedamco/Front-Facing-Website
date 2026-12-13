@@ -1,74 +1,51 @@
-Raedam  /  A shift at Riverplace Garage
-Media credits for the two-minute film, chapter excerpts and GIF previews
+Raedam  /  Finding B12
+======================
 
-The film follows a fictional shift in Portland. The sites, people and cars
-in the stock footage illustrate the story. The parking sessions, facility
-records and sensor readings come from a demonstration.
+Portland and Mount Hood
+-----------------------
+Portland and Mt. Hood from Pittock Mansion by Truflip99
+https://commons.wikimedia.org/wiki/File:Portland_and_Mt._Hood_from_Pittock_Mansion.jpg
+Resized and converted to WebP. The photograph and its adaptation are
+licensed under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
 
-The screen captures show the Raedam sensor lab, enforcement console and
-operations dashboard. The iPhone recording shows the SwiftUI app running
-in iOS Simulator. Edited close-ups and pointer movements guide the viewer.
+Parking artwork
+---------------
+The overhead parking deck, social preview and close-up of the sensor
+above a vacant bay are generated illustrations for this reconstruction.
+They do not document the original equipment or a particular installation.
 
-Live-action footage
+Film
+----
+The visit, rates, walking times and occupancy records are fictional.
+Screens show the rebuilt SwiftUI driver app running in iOS Simulator
+and the two web dashboards. The film uses edited close-ups and a pointer
+to follow the same space across these independent demonstrations.
+The four separate walkthroughs are silent recordings of the software.
+
+Original script and instrumental score. Narration synthesized by ElevenLabs
+with Joe, Conversational Storyteller. The film has visible English captions.
+A timed text file is available alongside the video.
+
+Live-action sources
 -------------------
+The locations, vehicles and people in the footage illustrate the story.
+Their inclusion does not imply an affiliation with Raedam.
 
-Footage courtesy of Mixkit under the Mixkit Stock Video Free License.
+WeStarMoney Rec and Oleh Budurov via Pexels
+https://www.pexels.com/video/cars-driving-on-a-parking-area-4337977/
+https://www.pexels.com/video/parking-lot-18320892/
+https://www.pexels.com/license/
+
+Stock footage courtesy of Mixkit
+https://mixkit.co/free-stock-video/dashboard-of-a-car-72/
+https://mixkit.co/free-stock-video/well-dressed-businessman-sending-messages-on-his-cell-phone-4805/
+https://mixkit.co/free-stock-video/sunny-parking-lot-in-an-aerial-view-from-above-49817/
+https://mixkit.co/free-stock-video/a-person-texting-on-a-smartphone-1711/
 https://mixkit.co/license/modal/videoFree/
 https://mixkit.co/terms/
 
-Parking lot from above
-https://mixkit.co/free-stock-video/sunny-parking-lot-in-an-aerial-view-from-above-49817/
-
-Red sports car
-https://mixkit.co/free-stock-video/red-sports-car-74/
-
-Phone close-up outdoors
-https://mixkit.co/free-stock-video/a-person-texting-on-a-smartphone-1711/
-
-Convertible parking in a garage
-https://mixkit.co/free-stock-video/convertible-sports-car-parking-75/
-
-Hands using a phone in silhouette
-https://mixkit.co/free-stock-video/hands-shown-texting-on-a-smartphone-144/
-
-Woman walking across a parking lot
-https://mixkit.co/free-stock-video/woman-in-outdoor-parking-2450/
-
-Driver entering a parked vehicle
-https://mixkit.co/free-stock-video/woman-getting-into-drivers-seat-of-luxury-vehicle-73/
-
-Parking and freeway traffic
-https://mixkit.co/free-stock-video/carpark-and-freeway-traffic-2037/
-
-Vehicle photograph
-------------------
-
-Damian B Oh, Rolls-Royce Phantom VIII Black (24), via Wikimedia Commons
-https://commons.wikimedia.org/wiki/File:Rolls-Royce_Phantom_VIII_Black_(24).jpg
-
-The sensor chapter uses a cropped and resized version of this photograph
-beside the simulated echo times. The original photograph and its adaptations
-are licensed under Creative Commons Attribution-ShareAlike 4.0 International.
-https://creativecommons.org/licenses/by-sa/4.0/
-
-The red convertible in the garage footage is a different vehicle. The
-photograph illustrates vehicle height. The example measurements are
-synthetic. No affiliation or endorsement is implied.
-
-Narration and music
--------------------
-
-The film uses an original script and an original instrumental score.
-The narrator's voice was synthesized locally with Kokoro-82M. The model
-weights are available under the Apache License 2.0.
-https://huggingface.co/hexgrad/Kokoro-82M
-
-Website artwork and fonts
--------------------------
-
-The Portland photograph by Matt Jones comes from the original Raedam site.
-The overhead parking deck on the website is generated artwork. The aerial
-footage in the film comes from Mixkit.
-
+Website fonts
+-------------
 Geist and Geist Mono are distributed under the SIL Open Font License 1.1.
 https://openfontlicense.org/open-font-license-official-text/

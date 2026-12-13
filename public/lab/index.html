@@ -7,11 +7,12 @@
     <title>Sensor lab · Raedam</title>
     <meta
       name="description"
-      content="Explore how parking sensors trade response time against missed arrivals and false detections. Compare ultrasonic, light and digital inputs under adjustable assumptions."
+      content="Compare parking scan intervals, missed visits and the value of unseen time. Then test ultrasonic, light and paired sensors under a separate response deadline."
     />
     <link rel="icon" href="../favicon.svg" />
     <link rel="stylesheet" href="lab.css" />
     <script type="module" src="lab.js"></script>
+    <script type="module" src="visit.js"></script>
   </head>
   <body>
     <header>
@@ -29,15 +30,235 @@
       </div>
     </header>
     <main class="wrap">
-      <div class="intro">
+      <div class="intro" id="parking">
         <div class="kicker">
-          <span class="pulse"></span> Engineering &nbsp;/&nbsp; Sensor lab
+          <span class="pulse"></span> Sensor lab &nbsp;/&nbsp; Parking economics
         </div>
-        <h1>How fast should a sensor scan?</h1>
+        <h1>How much parking goes unseen?</h1>
         <p>
-          A faster scan can catch a brief stop. It can also count one bad echo
-          three times. Compare those risks for a single space using hypothetical
-          inputs.
+          A driver parks for 45 minutes at $2 an hour. Compare that campus visit
+          with a ten-minute stop. How much time could the sensor miss, and
+          would the garage lose a fare?
+        </p>
+        <a class="skip-lab" id="technical-link" href="#technical"
+          >Test sensor accuracy ↓</a
+        >
+      </div>
+      <section class="visit-layout" aria-label="Parking scenario">
+        <form class="panel scenario" id="visit-settings">
+          <div class="row">
+            <h2>Parking conditions</h2>
+            <button type="reset">Reset</button>
+          </div>
+          <div class="presets" role="group" aria-label="Choose a stay">
+            <button type="button" data-stay="45">
+              Campus<span>45 min</span>
+            </button>
+            <button type="button" data-stay="10">
+              Quick stop<span>10 min</span>
+            </button>
+            <button type="button" data-stay="480">
+              Commuter<span>8 hours</span>
+            </button>
+          </div>
+          <div class="visit-inputs">
+            <label
+              >Stay (minutes)<input
+                type="number"
+                min="1"
+                max="1440"
+                id="stay"
+                value="45"
+                required
+            /></label>
+            <label
+              >Rate ($/hour)<input
+                type="number"
+                min="0"
+                max="100"
+                step=".01"
+                id="rate"
+                value="2"
+                required
+            /></label>
+            <label
+              >Billable visits/day<input
+                type="number"
+                min="1"
+                max="100000"
+                id="arrivals"
+                value="100"
+                required
+            /></label>
+            <label
+              >Matching scans<select id="visit-votes">
+                <option>1</option>
+                <option>2</option>
+                <option selected>3</option>
+                <option>4</option>
+                <option>5</option>
+              </select></label
+            >
+          </div>
+          <div class="control">
+            <label for="unpaid">Unpaid share of unseen time</label
+            ><output for="unpaid" id="share"></output>
+            <input
+              type="range"
+              id="unpaid"
+              min="0"
+              max="100"
+              value="20"
+              step="5"
+              aria-describedby="share-help"
+            />
+            <p id="share-help">
+              Try 0% if drivers pay in full through an app or gate. Try 100% if
+              billing starts only after confirmation.
+            </p>
+          </div>
+          <p class="fine" id="fare"></p>
+        </form>
+        <div class="visit-results">
+          <section class="forecast">
+            <div class="row">
+              <h2>Time to confirm a car</h2>
+              <span class="pill">Ideal readings</span>
+            </div>
+            <div class="visit-figures">
+              <div>
+                <strong id="wait-range"></strong><span id="average"></span>
+              </div>
+              <div>
+                <strong id="whole"></strong><span>Whole visits missed</span>
+              </div>
+            </div>
+            <div class="timeline" role="img" id="clock">
+              <div id="unseen"></div>
+            </div>
+            <div class="clock-key">
+              <span id="clock-start"></span><span id="clock-end"></span>
+            </div>
+            <div class="scan-label">Time between scans</div>
+            <div id="speeds" role="group" aria-label="Time between scans"></div>
+          </section>
+          <div class="money readouts" role="status" aria-atomic="true">
+            <section>
+              <h3>Revenue exposed</h3>
+              <strong id="exposure"></strong>
+              <p>Value of unseen time per day</p>
+            </section>
+            <section>
+              <h3>Potential loss</h3>
+              <strong id="missed"></strong>
+              <p id="unpaid-label"></p>
+            </section>
+            <section>
+              <h3>Vacancy opportunity</h3>
+              <strong id="opportunity"></strong>
+              <p>Daily ceiling at full demand</p>
+            </section>
+          </div>
+          <section class="insight">
+            <h3 id="verdict"></h3>
+            <p id="effect"></p>
+          </section>
+        </div>
+      </section>
+      <section id="guide" class="panel" aria-labelledby="guide-heading">
+        <div>
+          <h2 id="guide-heading">Is that fast enough for the next driver?</h2>
+          <p>
+            A commuter leaves after eight hours. Another driver turns into
+            the aisle just as the car pulls out. How long can the sign
+            keep showing that space as occupied?
+          </p>
+          <label for="target">Map update target</label>
+          <select id="target">
+            <option value="1000">1 second</option>
+            <option value="10000" selected>10 seconds</option>
+            <option value="30000">30 seconds</option>
+            <option value="60000">1 minute</option>
+            <option value="180000">3 minutes</option>
+          </select>
+        </div>
+        <div>
+          <h3 id="fit"></h3>
+          <p id="advice" aria-live="polite"></p>
+          <button type="button" id="apply-scan"></button>
+        </div>
+      </section>
+      <section class="context">
+        <div>
+          <h3>What would actually go unpaid?</h3>
+          <p id="collection"></p>
+        </div>
+        <div>
+          <h3>Could another driver use the space?</h3>
+          <p id="vacancy"></p>
+        </div>
+      </section>
+      <section class="market">
+        <h3>What a Portland garage charges</h3>
+        <p>
+          At
+          <a href="https://www.portland.gov/transportation/parking/smartpark"
+            >Portland’s SmartPark garage at 10th &amp; Yamhill</a
+          >, the first hour costs $2.35 and the daytime cap is $15 under
+          the July 2026 rates. A gate ticket records arrival. Slow updates
+          can affect directions even when the driver pays in full.
+          Riverplace uses a fictional $2 hourly rate with no cap by default.
+        </p>
+        <p id="capacity"></p>
+      </section>
+      <details class="limits" id="visit-method">
+        <summary>Assumptions and calculation</summary>
+        <p>
+          The map target is an example service goal. The sign needs the
+          matching readings before it can change. For a target of T seconds,
+          a stay of S seconds and k matching scans, the scan interval must be
+          at most min(T, S) ÷ k. This ideal bound
+          leaves no allowance for errors, network delay or sign refresh time.
+        </p>
+        <p>
+          These are editable scenarios for a paid garage with simple per-minute
+          pricing. The stays, demand and collection share are illustrative.
+          Actual tariffs may include a free period, a minimum charge or a daily
+          cap. An eight-hour commuter may already have a permit.
+        </p>
+        <p>
+          Each visit starts with an open space, correct readings and an arrival
+          equally likely anywhere between scans. For k matching scans, the first
+          reading takes up to one interval. Then k − 1 more intervals must pass.
+          The amber bar shows the average fraction of the stay before
+          confirmation, including the entire stay for missed visits.
+        </p>
+        <p>
+          Revenue exposed equals unseen hours × hourly rate × visits. Missed
+          revenue is the assumed unpaid share of that amount. Vacancy uses the
+          separate delay after a confirmed car leaves, assuming the space stays
+          clear and another customer would pay immediately. Do not add these
+          figures together.
+        </p>
+        <p>
+          Long intervals illustrate a different polling design. The portable
+          firmware expires readings after five seconds. A slower design needs a
+          compatible freshness limit. The accuracy experiment below keeps its
+          own shorter deadline, noise settings and scan controls.
+        </p>
+        <p>
+          <a
+            href="https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md#parking-economics"
+            >Read the derivation ↗</a
+          >
+        </p>
+      </details>
+      <div class="region" id="technical">
+        <div class="kicker">Engineering &nbsp;/&nbsp; Sensor accuracy</div>
+        <h2>How fast should a sensor scan?</h2>
+        <p class="lead">
+          Test a separate, short response deadline. A late alert can still catch
+          a long visit. A faster scan can count one bad echo three times.
         </p>
       </div>
       <noscript
@@ -378,7 +599,7 @@
     <footer>
       <div class="wrap row">
         <a href="/">← Back to Raedam</a
-        ><a href="#controls">Back to settings ↑</a>
+        ><a href="#parking">Back to settings ↑</a>
       </div>
     </footer>
   </body>
