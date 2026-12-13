@@ -157,6 +157,8 @@ test("the visit opens with the driver and distinguishes artwork from app screens
   await expect(page.locator("#driver")).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#demo")).toHaveAttribute("aria-labelledby", "driver");
   await expect(page.locator(".watch")).toHaveAttribute("href", "media/driver.mp4");
+  await expect(page.locator("#demo")).toContainText("four-minute walk");
+  await expect(page.locator(".preview img")).toHaveAttribute("alt", /chemistry final/);
   await expect(page.locator("#story")).toContainText("30 minutes");
   await expect(page.locator("#story")).toContainText("nearly missed it");
   await expect(page.locator(".panorama img")).toHaveAttribute("alt", /Mount Hood/);

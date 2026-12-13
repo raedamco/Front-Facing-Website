@@ -439,11 +439,11 @@ h2 {
   aspect-ratio: 201/437;
   justify-self: start;
   border-radius: 10% / 5%;
-  background: url(media/parked.webp) center/cover;
+  background: url(media/levels.webp) center/cover;
   box-shadow: 0 8px 40px #211b2d20;
 }
 [aria-labelledby="driver"] .preview:after {
-  background-image: url(media/receipt.webp);
+  background-image: url(media/space.webp);
   justify-self: end;
 }
 .system,

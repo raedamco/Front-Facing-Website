@@ -1,115 +1,107 @@
 1
-00:00:00,440 --> 00:00:04,188
-You know that feeling when you can actually see the building you’re headed to,
+00:00:00,440 --> 00:00:03,054
+My freshman year at Portland State University,
 
 2
-00:00:04,198 --> 00:00:07,212
-and you’re still driving around looking for parking?
+00:00:03,064 --> 00:00:05,408
+I had a chemistry final to get to.
 
 3
-00:00:07,222 --> 00:00:09,976
-I’ve got a meeting at Portland State this afternoon.
+00:00:05,419 --> 00:00:08,724
+I spent half an hour just looking for parking.
 
 4
-00:00:09,987 --> 00:00:12,601
-So before I leave, I open Raedam.
+00:00:08,734 --> 00:00:10,084
+I got there late.
 
 5
-00:00:12,612 --> 00:00:15,916
-The closest garage is a four-minute walk.
+00:00:10,095 --> 00:00:12,352
+I almost missed that exam.
 
 6
-00:00:15,927 --> 00:00:17,806
-$3.50 an hour.
+00:00:12,363 --> 00:00:14,329
+That’s why we started Raedam.
 
 7
-00:00:17,817 --> 00:00:20,182
-Now, if I walk another four minutes,
+00:00:14,340 --> 00:00:16,899
+Let me show you what I wish I’d had that day.
 
 8
-00:00:20,193 --> 00:00:22,461
-Riverplace is only two bucks an hour.
+00:00:16,910 --> 00:00:18,606
+Before I even leave home,
 
 9
-00:00:22,472 --> 00:00:23,930
-And there’s plenty of room.
+00:00:18,616 --> 00:00:21,856
+I can see Riverplace has 36 spaces open.
 
 10
-00:00:23,941 --> 00:00:25,140
-I’ll go there.
+00:00:21,867 --> 00:00:24,038
+It’s a four-minute walk to class.
 
 11
-00:00:25,150 --> 00:00:27,634
-Let’s see. Level two.
+00:00:24,049 --> 00:00:26,155
+Now, where do I park?
 
 12
-00:00:27,645 --> 00:00:29,924
-There’s a spot right by the stairs.
+00:00:26,166 --> 00:00:28,650
+Let’s see. Level two.
 
 13
-00:00:29,935 --> 00:00:31,954
-B12. That’s the one.
+00:00:28,660 --> 00:00:30,939
+There’s a spot right by the stairs.
 
 14
-00:00:31,965 --> 00:00:34,406
-I pull in, start the meter on my phone,
+00:00:30,950 --> 00:00:32,970
+B12. That’s the one.
 
 15
-00:00:34,417 --> 00:00:36,307
-and walk over to campus.
+00:00:32,980 --> 00:00:35,421
+I pull in, start the meter on my phone,
 
 16
-00:00:36,318 --> 00:00:40,119
-Now, take a look at that same space from the garage office.
+00:00:35,432 --> 00:00:37,322
+and walk over to campus.
 
 17
-00:00:40,130 --> 00:00:41,998
-The sensor picked up my car.
+00:00:37,333 --> 00:00:41,134
+Now, take a look at that same space from the garage office.
 
 18
-00:00:42,009 --> 00:00:44,169
-A minute later, there’s my payment.
+00:00:41,145 --> 00:00:43,014
+The sensor picked up my car.
 
 19
-00:00:44,180 --> 00:00:48,208
-So there’s really no reason for anyone to walk over and check.
+00:00:43,024 --> 00:00:45,184
+A minute later, there’s my payment.
 
 20
-00:00:48,219 --> 00:00:50,347
-There are 30 cars on this floor.
+00:00:45,195 --> 00:00:49,224
+So there’s really no reason for anyone to walk over and check.
 
 21
-00:00:50,358 --> 00:00:52,442
-Just four need a closer look.
+00:00:49,234 --> 00:00:51,362
+There are 30 cars on this floor.
 
 22
-00:00:52,453 --> 00:00:55,542
-That’s where the garage can cut enforcement costs.
+00:00:51,373 --> 00:00:53,457
+Just four need a closer look.
 
 23
-00:00:55,552 --> 00:00:58,652
-And when the next driver pulls up and asks where to park,
+00:00:53,468 --> 00:00:56,557
+That’s where the garage can cut enforcement costs.
 
 24
-00:00:58,663 --> 00:01:02,022
-the person at the desk can tell them exactly where to go.
+00:00:56,568 --> 00:00:59,667
+And when the next driver pulls up and asks where to park,
 
 25
-00:01:02,032 --> 00:01:04,311
-Forty-five minutes later, I’m back.
+00:00:59,678 --> 00:01:03,231
+the person at the desk can tell them exactly where to go.
 
 26
-00:01:04,322 --> 00:01:05,769
-I stop the meter.
+00:01:03,242 --> 00:01:06,903
+After the exam, I head back to the car and stop the meter.
 
 27
-00:01:05,780 --> 00:01:07,054
-$1.50.
-
-28
-00:01:07,065 --> 00:01:08,318
-And as I pull out,
-
-29
-00:01:08,329 --> 00:01:10,629
-B12 opens up for the next person.
+00:01:06,914 --> 00:01:10,629
+As I pull out, B12 opens up for the next person.

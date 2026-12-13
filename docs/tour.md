@@ -2,19 +2,18 @@
 
 [Watch the 1:13 film](https://raedam-front-facing-website.web.app/media/raedam.mp4) · [Read the captions](../public/media/raedam.srt) · [Meet the team](https://raedam-front-facing-website.web.app/#team) · [Media sources](../public/credits.txt)
 
-A driver has a meeting at Portland State. Before heading out, they compare the price of parking with the length of the walk. Once they park, the garage office sees a different side of the same visit.
+Omar Waked nearly missed his chemistry final at Portland State University. He spent [30 minutes searching for parking](https://www.pdx.edu/news/cube-program-provides-launchpad-student-entrepreneurs) and [arrived late](https://insideportlandstate.pdx.edu/2021/02/24/portland-state-student-entrepreneur-creates-app-to-make-parking-easier/). The film asks what would have happened if he could have seen an open space before leaving home.
 
 | Time | What happens |
 | --- | --- |
-| 00:00 | The [iPhone garage finder](https://raedam-front-facing-website.web.app/media/driver.mp4) shows walking times, hourly rates and openings near Portland State. |
-| 00:12 | The closest option costs $3.50 an hour and leaves a four-minute walk. The driver chooses Riverplace Garage for $2 an hour, an eight-minute walk and 36 available spaces. |
-| 00:24 | Level 2 has 11 openings. The driver picks B12 by the stairs. |
-| 00:33 | The driver starts the meter. Ten spaces remain open on Level 2 and 35 in the garage. |
-| 00:36 | In the office, [B12](https://theory-parking.web.app/?space=B12) has two time stamps. The sensor detected occupancy at 2:14 PM. The parking session began at 2:15 PM. |
-| 00:48 | Staff have four [spaces to check](https://raedam-front-facing-website.web.app/media/enforcement.mp4) among 30 occupied on Level 2. Fewer routine checks could lower operating costs. The [operations dashboard](https://raedam-front-facing-website.web.app/media/admin.mp4) helps staff direct the next driver to Level 3, where 19 spaces are open. |
-| 01:02–01:10 | The driver stops the meter. A 45-minute visit costs $1.50, and B12 opens up again. |
+| 00:00 | Omar’s first-year chemistry final and the search that inspired Raedam. |
+| 00:14 | The [iPhone app](https://raedam-front-facing-website.web.app/media/driver.mp4) shows the nearest garages with an opening. Riverplace has 36 spaces available and a four-minute walk to campus. |
+| 00:25 | Level 2 has 11 openings. B12 is next to the stairs. The driver parks, starts a session and walks to class. |
+| 00:37 | In the office, [B12](https://theory-parking.web.app/?space=B12) shows a car arriving at 2:14 PM and a session starting a minute later. |
+| 00:49 | Four of 30 occupied spaces [need attention](https://raedam-front-facing-website.web.app/media/enforcement.mp4). Fewer routine checks could lower enforcement costs. The [operations dashboard](https://raedam-front-facing-website.web.app/media/admin.mp4) helps staff direct the next driver to Level 3, where 19 spaces are open. |
+| 01:03 | After the exam the driver stops the meter. A receipt shows $1.50 for a simulated 45-minute stay. The next driver can use B12. |
 
-The film uses licensed stock footage, an iOS Simulator recording and captures of the browser dashboards. ElevenLabs’ Joe voice narrates the story. The garage and sessions are fictional. The app and dashboards run independently, so ending a visit on the phone leaves the office demo at its original time.
+ElevenLabs’ Joe narrates the founder’s story. The reenacted visit uses stock footage, iOS Simulator recordings and the browser dashboards. The timing of the actual exam is unknown. The reconstructed applications run independently with sample data. Stopping the meter in the app leaves the office dashboard at its example time.
 
 ## Try the sensor lab separately
 

@@ -1,22 +1,24 @@
 # Raedam · Parking, space by space
 
-**A meeting at Portland State starts soon. Is a shorter walk worth $1.50 more an hour?** With Raedam, a driver could compare garages before leaving home, find an open space by the stairs and pay for the time parked. Garage staff could see which occupied spaces needed a closer look.
+**Omar Waked nearly missed his chemistry final at Portland State University.** He spent 30 minutes looking for parking and arrived late. He started Raedam so the next student could find an open space before driving to campus.
 
 [![Browser checks](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml/badge.svg)](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml)
 [**Visit Raedam**](https://raedam-front-facing-website.web.app/) · [Try enforcement](https://theory-parking.web.app/) · [Open operations](https://raedam-internal.web.app/) · [Project wiki](https://github.com/raedamco/Front-Facing-Website/wiki)
 
 [![Finding B12, from choosing a garage to checking the receipt](docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
 
-**[Watch Finding B12 (1:13)](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [MP4](public/media/raedam.mp4) · [Text walkthrough](docs/tour.md) · [Captions](https://raedam-front-facing-website.web.app/media/raedam.srt)
+**[Watch Finding B12](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [MP4](public/media/raedam.mp4) · [Text walkthrough](docs/tour.md) · [Captions](https://raedam-front-facing-website.web.app/media/raedam.srt)
 
-Riverplace Garage has 36 openings and costs $2 an hour. The driver chooses B12 on Level 2. In the office, staff see the sensor report occupancy at 2:14 PM and a paid session start at 2:15. Four of the 30 occupied spaces on that floor need a check. B12 is already accounted for.
+*Finding B12* reimagines that trip with Raedam. A student heading to a chemistry final checks the app before leaving. Riverplace Garage has 36 open spaces and the shortest walk to campus, just four minutes. The student picks B12 beside the stairs on Level 2.
+
+In the garage office, staff see the sensor report occupancy at 2:14 PM and a paid session start at 2:15. Four of the 30 occupied spaces on that floor need a check. B12 is already accounted for. At checkout, the app shows a $1.50 receipt for a simulated 45-minute parking session.
 
 The film pairs [licensed footage](https://raedam-front-facing-website.web.app/credits.txt) with an iOS Simulator recording of the SwiftUI app and captures of the two browser dashboards. ElevenLabs’ Joe voice narrates. The apps use matching fictional records and run independently.
 
 | | | | |
 | :--: | :--: | :--: | :--: |
 | [![B12 by the stairs in the driver app](docs/driver.webp)](public/media/driver.mp4) | [![Occupancy across three floors](docs/admin.webp)](public/media/admin.mp4) | [![The paid space on the floor plan](docs/enforcement.webp)](public/media/enforcement.mp4) | [![Sensor demonstration](docs/sensor.webp)](public/media/sensor.mp4) |
-| **Park.** Compare three garages and park in B12. | **Direct.** Level 3 has 19 open spaces. | **Review.** B14 is occupied after its session expires. | **Detect.** Compare ultrasound, light and paired readings. |
+| **Park.** Check walking times and open spaces, then find B12. | **Direct.** Level 3 has 19 open spaces. | **Review.** B14 is occupied after its session expires. | **Detect.** Compare ultrasound, light and paired readings. |
 
 ## Could a ten-minute visit go unseen?
 
@@ -36,7 +38,7 @@ Change the stay, rate, daily visits and unpaid share to estimate how much revenu
 
 ## The original venture
 
-Omar Waked spent [half an hour looking for parking at Portland State](https://www.pdx.edu/news/cube-program-provides-launchpad-student-entrepreneurs). He arrived late and [nearly missed his chemistry final](https://insideportlandstate.pdx.edu/2021/02/24/portland-state-student-entrepreneur-creates-app-to-make-parking-easier/). He recruited a team of engineers, secured resources and led development through a campus pilot. He brought in co-founder and COO Sean Krivonogoff to coordinate daily work and help create the marketing materials.
+Portland State documented both [the half-hour search for parking](https://www.pdx.edu/news/cube-program-provides-launchpad-student-entrepreneurs) and [the chemistry final Omar nearly missed](https://insideportlandstate.pdx.edu/2021/02/24/portland-state-student-entrepreneur-creates-app-to-make-parking-easier/). Omar recruited a team of engineers, secured resources and led development through a campus pilot. He brought in co-founder and COO Sean Krivonogoff to coordinate daily work and help create the marketing materials.
 
 [Read Omar’s account](https://raedam-front-facing-website.web.app/#story) · [Portland Inno and university coverage](https://raedam-front-facing-website.web.app/#press) · [Original team and project history](https://github.com/raedamco/Front-Facing-Website/wiki/Origins)
 
@@ -56,9 +58,9 @@ This is a reconstruction of that work. No customer data, payments or citations a
 
 [![Raedam landing page and garage finder walkthrough](docs/landing.jpg)](https://raedam-front-facing-website.web.app/)
 
-[Phone layout](docs/landing-mobile.jpg) · [Floor plan](public/media/enforcement.webp) · [Facility overview](public/media/admin.webp) · [Driver receipt](public/media/receipt.webp)
+[Phone layout](docs/landing-mobile.jpg) · [Floor plan](public/media/enforcement.webp) · [Facility overview](public/media/admin.webp) · [Parking meter](public/media/parked.webp) · [Driver receipt](public/media/receipt.webp)
 
-The sensor illustration is generated artwork. [Media details](public/credits.txt) include the source and license for the resized Portland panorama.
+The sensor tab uses a photograph of a real garage. [Media details](public/credits.txt) include the source and license for the resized Portland panorama.
 
 ## Run the tour locally
 
