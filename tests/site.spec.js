@@ -75,3 +75,13 @@ test("keyboard navigation, deep links and staff credits", async ({ page }) => {
   await page.locator("summary").click();
   await expect(page.locator("dl")).toContainText("Omar Waked");
 });
+
+test("the sensor tab opens the model and the lab links back to the film", async ({ page }) => {
+  await page.goto("/#sensor");
+  await expect(page.locator("#launch")).toHaveAttribute("href", "/lab/");
+  await page.locator("#launch").click();
+  await expect(page.locator("#sensor-rows tr")).toHaveCount(5);
+  await page.locator('a[href="/#sensor"]').click();
+  await expect(page.locator("#sensor")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".watch")).toHaveAttribute("href", "media/sensor.mp4");
+});

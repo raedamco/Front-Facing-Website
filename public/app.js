@@ -27,13 +27,13 @@ const catalog = {
     link: "https://raedam-internal.web.app/",
   },
   sensor: {
-    name: "Sensor simulation",
+    name: "Sensor lab",
     image: "sensor",
-    title: "Listen for a shorter echo.",
-    copy: "Watch a car enter and leave a space. The animation uses simulated measurements processed by Raedam’s local sensor receiver.",
-    alt: "Animated ultrasonic sensor measuring the distance to the surface below it",
-    action: "View firmware",
-    link: "https://github.com/raedamco/Firmware",
+    title: "How fast should a sensor scan?",
+    copy: "Compare five sensor setups. Adjust the scan interval and see how often the model misses a brief stop or reports a car in an empty space.",
+    alt: "A black Rolls-Royce Phantom VIII at night, photographed by Damian B Oh",
+    action: "Open the sensor lab",
+    link: "/lab/",
   },
 };
 const select = (selector) => document.querySelector(selector);

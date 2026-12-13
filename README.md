@@ -5,16 +5,24 @@
 [![Browser checks](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml/badge.svg)](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml)
 [**Visit Raedam**](https://raedam-front-facing-website.web.app/) · [Try enforcement](https://theory-parking.web.app/) · [Open operations](https://raedam-internal.web.app/) · [Project wiki](https://github.com/raedamco/Front-Facing-Website/wiki)
 
-[![Follow a car from an ultrasonic reading to a parking session and a staff review](docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
+[![The sensor lab, a parking session and a garage review](docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
 
 **[Watch the 45-second product tour](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [MP4](public/media/raedam.mp4) · [Text walkthrough](docs/tour.md)
 
-The film combines an animated sensor replay, real SwiftUI views and browser captures of both dashboards. The examples use fictional visits and run independently.
+The film pairs photographs of a Rolls-Royce Phantom VIII with screen recordings of the sensor lab, the SwiftUI app and both dashboards. The examples use fictional visits and run independently. [Photography by Damian B Oh, CC BY-SA 4.0](public/credits.txt).
 
 | | | | |
 | :--: | :--: | :--: | :--: |
-| [![Shorter echo above a car](docs/sensor.webp)](public/media/sensor.mp4) | [![An arrival on iOS](docs/driver.webp)](public/media/driver.mp4) | [![An attendant reviews B14](docs/enforcement.webp)](public/media/enforcement.mp4) | [![Sensor battery details](docs/admin.webp)](public/media/admin.mp4) |
-| **Detect.** The echo comes back sooner when a car arrives. | **Park.** A driver checks B12 and starts the meter. | **Review.** A nearby session has expired. The car is still there. | **Maintain.** A low battery needs attention on level one. |
+| [![Phantom VIII by Damian B Oh](docs/sensor.webp)](public/media/sensor.mp4) | [![An arrival on iOS](docs/driver.webp)](public/media/driver.mp4) | [![An attendant reviews B14](docs/enforcement.webp)](public/media/enforcement.mp4) | [![Sensor battery details](docs/admin.webp)](public/media/admin.mp4) |
+| **Detect.** Compare ultrasound, light and paired readings. | **Park.** A driver checks B12 and starts the meter. | **Review.** A nearby session has expired. The car is still there. | **Maintain.** A low battery needs attention on level one. |
+
+## How often should a parking sensor scan?
+
+[![Scan interval, estimated miss rate and response time for a single parking space](docs/lab.png)](https://raedam-front-facing-website.web.app/lab/)
+
+**[Try the sensor lab](https://raedam-front-facing-website.web.app/lab/)** · [Work through the math](https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md) · [Build the Arduino examples](https://github.com/raedamco/Firmware/blob/master/docs/arduino.md)
+
+A sensor looking for three consecutive readings at 250 ms intervals needs 500–750 ms to confirm a perfect signal. Double the interval and it needs 1–1.5 seconds. Try a 1.5-second stop in the lab, then change the noise level or switch to a light sensor. The calculator separates missed arrivals, false confirmations and missing readings. All rates are estimates under editable assumptions.
 
 ## Spend a minute in Riverplace Garage
 
@@ -32,7 +40,7 @@ This is a reconstruction of that work. No customer data, payments or citations a
 
 | Component | Implementation | Start here |
 | --- | --- | --- |
-| [Sensor firmware](https://github.com/raedamco/Firmware) | ESP32, C++, UDP, Node.js | [Follow four echoes](https://github.com/raedamco/Firmware/blob/master/docs/engineering.md) |
+| [Sensor firmware](https://github.com/raedamco/Firmware) | Arduino, ESP32, C++, UDP, Node.js | [Follow four echoes](https://github.com/raedamco/Firmware/blob/master/docs/engineering.md) |
 | [Driver app](https://github.com/raedamco/Apps) | SwiftUI, a local meter and an emulator-tested service | [Calculate the cost of a visit](https://github.com/raedamco/Apps/blob/master/Raedam/Raedam/Driver/Visit.swift) |
 | [Enforcement](https://github.com/raedamco/Software) | React, TypeScript, SVG floor plan | [Review and occupancy states](https://github.com/raedamco/Software/blob/master/docs/console.md) |
 | [Operations](https://github.com/raedamco/Admin-Website) | Browser JavaScript, SVG trends, CSV export | [Read the snapshot](https://github.com/raedamco/Admin-Website/blob/master/docs/operations.md) |
