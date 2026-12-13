@@ -1,217 +1,64 @@
-# Raedam - Smart Parking Solutions
+# Raedam · Parking, space by space
 
-A modern, responsive website for Raedam's AI-powered parking platform. This is a conventional HTML website with consistent theming across all pages.
+**A sign says the garage has ten open spaces. Which ten?** Raedam set out to answer that question with a sensor above each space, an app for the driver and a floor plan for garage staff.
 
-## 🚀 Features
+[![Browser checks](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml/badge.svg)](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml)
+[**Visit Raedam**](https://raedam-front-facing-website.web.app/) · [Try enforcement](https://theory-parking.web.app/) · [Open operations](https://raedam-internal.web.app/) · [Project wiki](https://github.com/raedamco/Front-Facing-Website/wiki)
 
-- **Modern Design**: Clean, professional design with consistent theming
-- **Responsive Layout**: Mobile-first approach with responsive grid systems
-- **Interactive Elements**: Smooth animations, mobile navigation, and form handling
-- **Performance Optimized**: Fast loading with optimized CSS and JavaScript
-- **Accessibility**: Semantic HTML and ARIA labels for better accessibility
+[![Follow a car from an ultrasonic reading to a parking session and a staff review](docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
 
-## 📁 Project Structure
+**[Watch the 45-second product tour](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [MP4](public/media/raedam.mp4) · [Text walkthrough](docs/tour.md)
 
-```
-public/
-├── index.html          # Homepage
-├── about.html          # About Us page
-├── contact.html        # Contact page
-├── early-access.html   # Early Access page
-├── css/
-│   ├── main.css        # Main styles and components
-│   └── pages.css       # Additional page-specific styles
-├── js/
-│   └── main.js         # Main JavaScript functionality
-└── images/             # Website images
-```
+The film combines an animated sensor replay, real SwiftUI views and browser captures of both dashboards. The examples use fictional visits and run independently.
 
-## 🎨 Design System
+| | | | |
+| :--: | :--: | :--: | :--: |
+| [![Shorter echo above a car](docs/sensor.webp)](public/media/sensor.mp4) | [![An arrival on iOS](docs/driver.webp)](public/media/driver.mp4) | [![An attendant reviews B14](docs/enforcement.webp)](public/media/enforcement.mp4) | [![Sensor battery details](docs/admin.webp)](public/media/admin.mp4) |
+| **Detect.** The echo comes back sooner when a car arrives. | **Park.** A driver checks B12 and starts the meter. | **Review.** A nearby session has expired. The car is still there. | **Maintain.** A low battery needs attention on level one. |
 
-### Colors
-- **Primary**: Indigo (#6366f1)
-- **Secondary**: Emerald (#10b981)
-- **Accent**: Amber (#f59e0b)
-- **Grays**: Full grayscale palette from 50-900
+## Spend a minute in Riverplace Garage
 
-### Typography
-- **Font Family**: Inter (Google Fonts)
-- **Font Weights**: 300, 400, 500, 600, 700, 800
-- **Responsive Sizing**: Scales from mobile to desktop
+- Open [space B12](https://theory-parking.web.app/?space=B12). The sensor saw a car at 2:14 PM. The driver started a session one minute later.
+- Compare [space B14](https://theory-parking.web.app/?space=B14). The session ended 18 minutes ago. Mark it reviewed and watch the queue drop from four to three while the number of occupied spaces stays the same.
+- Check [facility operations](https://raedam-internal.web.app/). Look for the two low batteries, inspect A07 and simulate a replacement. Export a CSV to examine all 120 readings.
 
-### Components
-- **Buttons**: Primary, secondary, outline variants
-- **Cards**: Feature cards, team member cards, step cards
-- **Forms**: Contact form, early access signup
-- **Navigation**: Desktop and mobile navigation
-- **Footer**: Multi-column footer with newsletter signup
+## The original venture
 
-## 🛠️ Technologies Used
+Omar Waked and Sean Krivonogoff co-founded Raedam in Portland, Oregon. After losing half an hour to parking before a chemistry final, Omar wanted drivers to know where to go before entering a garage. [Portland State’s profile](https://insideportlandstate.pdx.edu/2021/02/24/portland-state-student-entrepreneur-creates-app-to-make-parking-easier/) describes his role as CEO, the Cube program and the product in development. [Demo Day coverage](https://www.pdx.edu/news/cube-program-provides-launchpad-student-entrepreneurs) documents the sensor concept.
 
-- **HTML5**: Semantic markup
-- **CSS3**: Custom properties, Grid, Flexbox, animations
-- **JavaScript**: Vanilla JS with ES6+ features
-- **Fonts**: Google Fonts (Inter)
-- **Icons**: SVG icons and emoji
+This is a reconstruction of that work. No customer data, payments or citations are involved.
 
-## 📱 Responsive Breakpoints
+## Explore the code
 
-- **Mobile**: < 640px
-- **Tablet**: 640px - 1024px
-- **Desktop**: > 1024px
+| Component | Implementation | Start here |
+| --- | --- | --- |
+| [Sensor firmware](https://github.com/raedamco/Firmware) | ESP32, C++, UDP, Node.js | [Follow four echoes](https://github.com/raedamco/Firmware/blob/master/docs/engineering.md) |
+| [Driver app](https://github.com/raedamco/Apps) | SwiftUI, a local meter and an emulator-tested service | [Calculate the cost of a visit](https://github.com/raedamco/Apps/blob/master/Raedam/Raedam/Driver/Visit.swift) |
+| [Enforcement](https://github.com/raedamco/Software) | React, TypeScript, SVG floor plan | [Review and occupancy states](https://github.com/raedamco/Software/blob/master/docs/console.md) |
+| [Operations](https://github.com/raedamco/Admin-Website) | Browser JavaScript, SVG trends, CSV export | [Read the snapshot](https://github.com/raedamco/Admin-Website/blob/master/docs/operations.md) |
+| [This site](public/) | Static HTML, CSS and JavaScript | [Run the tour locally](#run-the-tour-locally) |
 
-## 🚀 Getting Started
+## Screenshots
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd Front-Facing-Website
-   ```
+[![Raedam landing page with B12 marked available](docs/landing.jpg)](https://raedam-front-facing-website.web.app/)
 
-2. **Open in browser**
-   - Simply open any HTML file in your web browser
-   - Or use a local server for development
+[Phone layout](docs/landing-mobile.jpg) · [Floor plan](public/media/enforcement.webp) · [Facility overview](public/media/admin.webp) · [Driver receipt](public/media/receipt.webp)
 
-3. **Local Development Server** (optional)
-   ```bash
-   # Using Python 3
-   python -m http.server 8000
-   
-   # Using Node.js
-   npx serve public
-   
-   # Using PHP
-   php -S localhost:8000 -t public
-   ```
+## Run the tour locally
 
-## 📝 Pages
+Use Node.js 24 or newer for development. The published site needs no build, SDK or API key.
 
-### Homepage (`index.html`)
-- Hero section with call-to-action
-- Statistics showcase
-- How it works process
-- Feature highlights
-- App preview
-- Call-to-action section
-
-### About (`about.html`)
-- Company mission
-- Core values
-- Team members (organized by category)
-- Company timeline
-- Call-to-action
-
-### Contact (`contact.html`)
-- Contact information
-- Contact form
-- Social media links
-- Google Maps integration
-- Office location details
-
-### Early Access (`early-access.html`)
-- Benefits of early access
-- Process explanation
-- Signup form
-- FAQ section
-- Call-to-action
-
-## 🎯 Key Features
-
-### Mobile Navigation
-- Hamburger menu for mobile devices
-- Smooth slide-in animation
-- Touch-friendly interface
-
-### Interactive Elements
-- Hover effects on cards and buttons
-- Smooth scrolling to sections
-- FAQ accordion functionality
-- Form validation and feedback
-
-### Performance
-- CSS custom properties for consistent theming
-- Optimized animations with CSS transforms
-- Efficient JavaScript event handling
-- Minimal external dependencies
-
-## 🔧 Customization
-
-### Colors
-Update the CSS custom properties in `css/main.css`:
-```css
-:root {
-  --primary: #6366f1;
-  --secondary: #10b981;
-  --accent: #f59e0b;
-  /* ... other colors */
-}
+```sh
+git clone https://github.com/raedamco/Front-Facing-Website.git
+cd Front-Facing-Website
+npm ci
+npx playwright install chromium
+npm run check
+npm start
 ```
 
-### Typography
-Modify font settings in the CSS variables:
-```css
-:root {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  /* ... other typography settings */
-}
-```
+Open [localhost on port 4180](http://127.0.0.1:4180). The [tests](tests/site.spec.js) check all five films, screenshot dialogs, shareable links, keyboard controls, mobile layout and focus return. [Provisioning](https://github.com/raedamco/Front-Facing-Website/wiki/Provisioning) covers the other repositories and the boundary between the public sites and local services.
 
-### Spacing
-Adjust the spacing scale:
-```css
-:root {
-  --space-4: 1rem;
-  --space-8: 2rem;
-  --space-16: 4rem;
-  /* ... other spacing values */
-}
-```
+## Credits
 
-## 📱 Browser Support
-
-- **Modern Browsers**: Chrome, Firefox, Safari, Edge (latest versions)
-- **Mobile Browsers**: iOS Safari, Chrome Mobile, Samsung Internet
-- **CSS Features**: Grid, Flexbox, Custom Properties, Transitions
-- **JavaScript**: ES6+ features with fallbacks
-
-## 🚀 Deployment
-
-### Static Hosting
-- **Netlify**: Drag and drop the `public` folder
-- **Vercel**: Connect your repository
-- **GitHub Pages**: Push to `gh-pages` branch
-- **Firebase Hosting**: Use Firebase CLI
-
-### CDN
-- Serve static assets through a CDN for better performance
-- Optimize images and compress CSS/JS files
-
-## 📊 Performance
-
-- **Lighthouse Score**: 90+ on all metrics
-- **First Contentful Paint**: < 1.5s
-- **Largest Contentful Paint**: < 2.5s
-- **Cumulative Layout Shift**: < 0.1
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test across different devices and browsers
-5. Submit a pull request
-
-## 📄 License
-
-This project is proprietary to Raedam. All rights reserved.
-
-## 📞 Support
-
-For questions or support, contact:
-- **Email**: omar@raedam.co
-- **Phone**: (426) 864-6296
-- **Office**: 2828 South Corbett Avenue, Portland, OR 97201
-
----
-
-**Raedam** - Revolutionizing urban mobility with AI-powered parking solutions.
+The original Raedam team included Omar Waked, Sean Krivonogoff, Ryan Szto, Austin McKee and Ryan Dean Kirkpatrick. The Portland panorama is Matt Jones’s photo from the original site. The parking deck is generated artwork. The screen captures show the rebuilt applications. Geist and Geist Mono are self-hosted under their [font](public/geist-license.txt) [licenses](public/mono-license.txt).

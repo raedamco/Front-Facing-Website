@@ -1,35 +1,82 @@
 {
   "hosting": {
+    "site": "raedam-front-facing-website",
     "public": "public",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
     ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
-    ],
     "headers": [
       {
-        "source": "**/*.@(css|js)",
+        "source": "**",
         "headers": [
           {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; media-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "DENY"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), geolocation=(), microphone=(), payment=(), usb=()"
+          },
+          {
             "key": "Cache-Control",
-            "value": "max-age=31536000"
+            "value": "public, max-age=0, must-revalidate"
           }
         ]
       },
       {
-        "source": "**/*.@(jpg|jpeg|gif|png|svg|webp)",
+        "source": "**/*.@(woff2|mp4|webp)",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "max-age=31536000"
+            "value": "public, max-age=86400"
           }
         ]
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/about",
+        "destination": "/#story",
+        "type": 302
+      },
+      {
+        "source": "/about.html",
+        "destination": "/#story",
+        "type": 302
+      },
+      {
+        "source": "/contact",
+        "destination": "/#demos",
+        "type": 302
+      },
+      {
+        "source": "/contact.html",
+        "destination": "/#demos",
+        "type": 302
+      },
+      {
+        "source": "/early-access",
+        "destination": "/#demos",
+        "type": 302
+      },
+      {
+        "source": "/early-access.html",
+        "destination": "/#demos",
+        "type": 302
       }
     ]
   }
