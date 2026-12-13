@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#211b2d" />
+    <title>Sensor lab · Raedam</title>
+    <meta
+      name="description"
+      content="Explore how parking sensors trade response time against missed arrivals and false detections. Compare ultrasonic, light and digital inputs under adjustable assumptions."
+    />
+    <link rel="icon" href="../favicon.svg" />
+    <link rel="stylesheet" href="lab.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap masthead">
+        <a href="/" aria-label="Raedam home"
+          ><img src="../raedam.svg" alt="Raedam" width="123" height="21"
+        /></a>
+        <span>Sensor lab</span>
+        <nav aria-label="Project">
+          <a href="/#sensor">Sensor demo <span aria-hidden="true">↗</span></a
+          ><a href="https://github.com/raedamco/Firmware"
+            >Firmware <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div class="kicker">
+          <span class="pulse"></span> Engineering &nbsp;/&nbsp; Sensor lab
+        </div>
+        <h1>How fast should a sensor scan?</h1>
+        <p>
+          A faster scan can catch a brief stop. It can also count one bad echo
+          three times. Compare those risks for a single space using hypothetical
+          inputs.
+        </p>
+      </div>
+      <noscript
+        >Enable JavaScript to calculate estimates. The equations and limits are
+        below.</noscript
+      >
+      <div class="lab">
+        <form id="controls" class="panel">
+          <div class="row">
+            <h2>Scan settings</h2>
+            <button type="reset" id="reset">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 4V10H10M4 10A8.5 8.5 0 1 1 5 17" />
+              </svg>
+              Reset
+            </button>
+          </div>
+          <fieldset class="sensor-options">
+            <legend>Sensor</legend>
+            <label
+              ><input
+                type="radio"
+                name="method"
+                value="ultrasonic"
+                checked
+              />Ultrasonic</label
+            >
+            <label
+              ><input type="radio" name="method" value="light" />Light</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="method"
+                value="digital"
+              />Digital</label
+            >
+            <label><input type="radio" name="method" value="pair" />Pair</label>
+            <label
+              ><input
+                type="radio"
+                name="method"
+                value="tof"
+                aria-label="ToF, time of flight"
+              />ToF</label
+            >
+          </fieldset>
+          <p id="tof-hint" class="fine" data-group="tof" hidden>
+            Optical time of flight uses a shorter bench setup, with targets at
+            20 and 70 cm.
+          </p>
+          <p id="pair-hint" class="fine" data-group="pair" hidden>
+            Both ultrasonic and light readings must agree. A mismatch counts as
+            invalid.
+          </p>
+          <div class="pair">
+            <label for="interval"
+              >Scan interval
+              <select id="interval" name="interval">
+                <option value="100">100 ms</option>
+                <option value="125">125 ms</option>
+                <option value="200">200 ms</option>
+                <option value="250" selected>250 ms</option>
+                <option value="500">500 ms</option>
+                <option value="750">750 ms</option>
+                <option value="1000">1 s</option>
+                <option value="1500">1.5 s</option>
+              </select>
+            </label>
+            <label for="confirmations"
+              >Matching scans
+              <select id="confirmations" name="confirmations">
+                <option>1</option>
+                <option>2</option>
+                <option selected>3</option>
+                <option>4</option>
+                <option>5</option>
+              </select>
+            </label>
+          </div>
+          <div class="control">
+            <label for="duration">Time to detect</label
+            ><output for="duration"></output>
+            <input
+              type="range"
+              id="duration"
+              min="100"
+              max="15000"
+              step="100"
+              value="1500"
+              aria-describedby="duration-info"
+            />
+            <p id="duration-info">
+              Time from arrival or departure until the check.
+            </p>
+          </div>
+          <div class="control">
+            <label for="memory">Error persistence</label
+            ><output for="memory"></output>
+            <input
+              type="range"
+              id="memory"
+              min="0"
+              max="1000"
+              step="10"
+              value="80"
+              aria-describedby="memory-info"
+            />
+            <p id="memory-info"></p>
+          </div>
+          <details id="assumptions" open>
+            <summary>Sensor assumptions</summary>
+            <div id="fields"></div>
+            <p class="fine">
+              These are illustrative inputs. The results are model estimates
+              without field validation.
+            </p>
+          </details>
+        </form>
+        <div class="results">
+          <section class="chart" aria-labelledby="chart-heading">
+            <div class="row">
+              <h2 id="chart-heading">Risk by scan interval</h2>
+              <span class="pill">Model estimates</span>
+            </div>
+            <div class="legend">
+              <span><i></i>Missed arrival</span>
+              <span><i></i>False occupied</span>
+            </div>
+            <div
+              class="plot"
+              id="plot"
+              role="img"
+              aria-label="Risk by interval. Exact values are in the scan comparison below."
+            ></div>
+            <div
+              class="axis"
+              id="axis"
+              role="group"
+              aria-label="Choose a scan interval"
+            ></div>
+            <p>
+              Log scale · Each horizontal step is a scan setting. Values below
+              0.001% share the bottom line.
+            </p>
+          </section>
+          <div class="readouts" role="status" aria-atomic="true">
+            <section>
+              <h3>Missed arrival</h3>
+              <strong id="miss"></strong>
+              <p id="miss-window"></p>
+            </section>
+            <section>
+              <h3>False occupied</h3>
+              <strong id="false"></strong>
+              <p>At least once in an empty hour</p>
+            </section>
+            <section>
+              <h3>Mean delay</h3>
+              <strong id="delay"></strong>
+              <p>Among arrivals caught in time</p>
+            </section>
+          </div>
+          <section class="insight">
+            <h3 id="reason"></h3>
+            <p id="explanation"></p>
+            <p id="sensitivity"></p>
+          </section>
+          <div class="jump">
+            <a href="#comparison">Compare settings ↓</a
+            ><a href="#math">See the math ↓</a>
+          </div>
+        </div>
+      </div>
+      <section
+        class="region"
+        id="tolerance"
+        aria-labelledby="tolerance-heading"
+      >
+        <div class="kicker">01 &nbsp;/&nbsp; Tolerance</div>
+        <h2 id="tolerance-heading">How much can a reading drift?</h2>
+        <p id="rule" class="lead"></p>
+        <div id="tolerance-results"></div>
+        <p class="note" id="tolerance-note"></p>
+      </section>
+      <section
+        class="region"
+        id="comparison"
+        aria-labelledby="comparison-heading"
+      >
+        <div class="kicker">02 &nbsp;/&nbsp; Comparison</div>
+        <h2 id="comparison-heading">Which errors matter here?</h2>
+        <p class="lead" id="conditions"></p>
+        <div
+          class="table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Sensor comparison, scroll for additional columns"
+        >
+          <table>
+            <caption>
+              By sensor at the selected interval
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Sensor</th>
+                <th scope="col">Missed arrival</th>
+                <th scope="col">Missed departure</th>
+                <th scope="col">False occupied</th>
+                <th scope="col">False open</th>
+                <th scope="col">Unknown if empty</th>
+                <th scope="col">Mean delay</th>
+              </tr>
+            </thead>
+            <tbody id="sensor-rows"></tbody>
+          </table>
+        </div>
+        <div
+          class="table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Scan comparison, scroll for additional columns"
+        >
+          <table>
+            <caption id="interval-caption"></caption>
+            <thead>
+              <tr>
+                <th scope="col">Interval</th>
+                <th scope="col">Missed arrival</th>
+                <th scope="col">Missed departure</th>
+                <th scope="col">False occupied</th>
+                <th scope="col">False open</th>
+                <th scope="col">Unknown if empty</th>
+                <th scope="col">Mean delay</th>
+              </tr>
+            </thead>
+            <tbody id="scan-rows"></tbody>
+          </table>
+        </div>
+        <p class="note">
+          Misses use the selected time limit. False occupied and unknown use one
+          continuously empty hour. False open uses one continuously occupied
+          hour. These events can overlap. Mean delay includes only arrivals
+          detected by the deadline. A dash means no such detection is possible
+          in the model.
+        </p>
+        <p class="note" id="unknown"></p>
+      </section>
+      <section class="region" id="math" aria-labelledby="math-heading">
+        <div class="kicker">03 &nbsp;/&nbsp; Method</div>
+        <h2 id="math-heading">From one reading to an hour of scans</h2>
+        <div class="math">
+          <article>
+            <h3>1. Score each scan</h3>
+            <p id="vote-rule"></p>
+            <p id="votes"></p>
+          </article>
+          <article>
+            <h3>2. Account for timing</h3>
+            <p>
+              If the interval is Δ and the deadline is T, write T/Δ = n + f,
+              with n whole scans. An arrival at a random point between scans
+              gets n chances with probability 1 − f and n + 1 chances with
+              probability f.
+            </p>
+            <p id="opportunities"></p>
+          </article>
+          <article>
+            <h3>3. Keep errors in clusters</h3>
+            <p>
+              The first vote is fresh. At each later scan, repeat the previous
+              vote category with probability ρ = exp(−Δ / τ). Otherwise draw a
+              fresh vote. Setting persistence τ to zero makes scans independent.
+            </p>
+            <p id="run-example"></p>
+          </article>
+          <article>
+            <h3>4. Count first confirmations</h3>
+            <p>
+              The model tracks the probability of each unfinished streak from 0
+              to k − 1. A mismatch clears the streak. A match advances it by
+              one. Reaching k ends that trial. This counts overlapping
+              opportunities once.
+            </p>
+            <p>
+              For a run ending at scan j, the delay is (j − 1)Δ plus the first
+              scan’s wait. That wait is uniform from 0 to the smaller of Δ and T
+              − (j − 1)Δ for events caught on time.
+            </p>
+          </article>
+        </div>
+        <details class="limits">
+          <summary>Where the estimates stop</summary>
+          <p>
+            Each trial starts with a stable physical state, no partial streak
+            and a fresh measurement. The model computes first confirmations, not
+            time spent in each state. Three consecutive invalid readings give an
+            unknown state. The firmware also checks for a five-second gap since
+            the last valid reading. At these fixed intervals, the third invalid
+            arrives within 4.5 seconds. A complete polling outage is outside the
+            model.
+          </p>
+          <p>
+            Persistent shadows, sensor misalignment, shared interference and
+            weather can change the entire distribution. A single persistence
+            setting does not capture every shared cause. Network delivery,
+            battery life and mechanical reliability are outside these estimates.
+            Use labeled arrivals and departures, including failed reads, to
+            calibrate the assumptions before making operational decisions.
+          </p>
+          <p>
+            The estimates apply to the portable sensor logic. The older ESP32
+            example samples every 60 seconds with a single 100 cm threshold.
+            <span id="legacy"></span>
+          </p>
+        </details>
+        <p class="source">
+          <a
+            href="https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md"
+            >Read the full derivation ↗</a
+          >
+          <a
+            href="https://github.com/raedamco/Front-Facing-Website/blob/main/public/lab/model.js"
+            >Inspect the model ↗</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <a href="/">← Back to Raedam</a
+        ><a href="#controls">Back to settings ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
